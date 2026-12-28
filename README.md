@@ -2,7 +2,7 @@
 
 ArgonLane brings [RustCrypto Argon2](https://docs.rs/argon2/0.6.0/argon2/) to Java 25 and Kotlin through the Foreign Function & Memory API. Use it for salted password hashes, authenticated hash upgrades, or key derivation from passwords. The same engine powers the Spring Security encoder, Boot starter and Java cryptography provider.
 
-[API guide](docs/API.md) · [Package guide](docs/API.md#package-guide) · [Examples](examples/README.md) · [Build and release](CONTRIBUTING.md) · [Security](SECURITY.md)
+[API guide](docs/API.md) · [API reference](https://smushytaco.github.io/ArgonLane/) · [Package guide](docs/API.md#package-guide) · [Examples](examples/README.md) · [Build and release](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Why ArgonLane?
 

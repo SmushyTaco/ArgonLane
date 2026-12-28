@@ -29,8 +29,22 @@ jobs:
       - name: Install Linux LLVM tools
         if: runner.os == 'Linux' && !matrix.musl
         run: sudo apt-get update && sudo apt-get install -y clang lld
-      - name: Select LLVM Clang and Mach-O LLD
-        if: runner.os == 'macOS'
+      - name: Select LLVM Clang and Mach-O LLD from MacPorts on Intel
+        if: matrix.target == 'macos-x64'
+        run: |
+          pkg=MacPorts-2.12.7-15-Sequoia.pkg
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output "$pkg" "https://github.com/macports/macports-base/releases/download/v2.12.7/$pkg"
+          echo "87b2e87ed7adc4aca947b42eb7ff991614cc0edfccb486237f2bbc75f28aae63  $pkg" | shasum -a 256 -c -
+          sudo installer -pkg "$pkg" -target /
+          # Require binary archives for the toolchain and all its dependencies.
+          sudo /opt/local/bin/port -N -b install llvm-23 clang-23
+          tools=/opt/local/libexec/llvm-23/bin
+          "$tools/clang" --version
+          "$tools/ld64.lld" --version
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: Select LLVM Clang and Mach-O LLD from Homebrew on Apple Silicon
+        if: matrix.target == 'macos-arm64'
         run: |
           brew install llvm lld
           echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
