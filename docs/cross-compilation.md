@@ -44,7 +44,7 @@ The extractor reads the Apple package without mounting it or executing the insta
 
 Use separate Alpine development sysroots for x86_64 and aarch64. Include the matching musl loader, `musl-dev`, unwind runtime and linker names (`libc.so` and `libgcc_s.so`), and startup objects. If your SDK omits `crtbeginS.o` and `crtendS.o`, the matching Rust target ships these in `lib/rustlib/<triple>/lib/self-contained` under the Rust sysroot. Keep the target's library links intact or materialize the linked files when extracting on Windows.
 
-The driver disables static CRT linking for these shared libraries. It still uses Clang and LLD. At runtime, use a musl JVM with `libgcc` installed. ArgonLane checks the interpreter in `/proc/self/maps` and falls back to the JDK release file's `LIBC` entry. Without either signal it uses the existing glibc resource path. CI builds and tests each musl architecture on Alpine and runs the packaged JVM tests there as well.
+The driver disables static CRT linking for these shared libraries. It still uses Clang and LLD. At runtime, use a musl JVM with `libgcc` installed. ArgonLane checks the interpreter in `/proc/self/maps` first. If that check is inconclusive and `java.home` is set, it reads `LIBC` from the JDK release file. GraalVM Native Image executables can run without `java.home`. Without either signal ArgonLane selects the glibc resource path. CI builds and tests each musl architecture on Alpine and runs the packaged JVM tests there as well.
 
 ## Building the local bundle
 

@@ -68,16 +68,38 @@ class LoaderTest {
     void linuxSelectionUsesLoadedInterpreterAndFallsBackToRelease(@TempDir Path dir) throws IOException {
         Path maps = dir.resolve("maps");
         Path release = dir.resolve("release");
-        assertEquals("linux", Native.linuxSystem(maps, release));
+        assertEquals("linux", Native.linuxSystem(maps, dir::toString));
         Files.writeString(release, "LIBC=\"musl\"\n");
-        assertEquals("linux-musl", Native.linuxSystem(maps, release));
+        assertEquals("linux-musl", Native.linuxSystem(maps, dir::toString));
         Files.writeString(maps, "1000 r-xp /opt/ld-musl-test/app\n2000 r-xp /lib64/ld-linux-x86-64.so.2\n");
-        assertEquals("linux", Native.linuxSystem(maps, release));
+        assertEquals("linux", Native.linuxSystem(maps, dir::toString));
         Files.writeString(release, "LIBC=\"gnu\"\n");
         for (String arch : new String[]{"x86_64", "aarch64"}) {
             Files.writeString(maps, "1000 r-xp /lib/ld-musl-" + arch + ".so.1\n");
-            assertEquals("linux-musl", Native.linuxSystem(maps, release));
+            assertEquals("linux-musl", Native.linuxSystem(maps, dir::toString));
         }
+    }
+
+    /** Native Image can identify either interpreter without consulting a Java installation. */
+    @Test
+    void linuxSelectionSkipsJavaHomeForRecognizedInterpreters(@TempDir Path dir) throws IOException {
+        Path maps = dir.resolve("maps");
+        Files.writeString(maps, "1000 r-xp /lib/ld-musl-aarch64.so.1\n");
+        assertEquals("linux-musl", Native.linuxSystem(maps, () -> fail("Unexpected java.home lookup")));
+        Files.writeString(maps, "1000 r-xp /lib64/ld-linux-x86-64.so.2\n");
+        assertEquals("linux", Native.linuxSystem(maps, () -> fail("Unexpected java.home lookup")));
+    }
+
+    /** A missing Java home leaves the mapped interpreter or the default glibc selection in effect. */
+    @Test
+    void linuxSelectionWithoutJavaHome(@TempDir Path dir) throws IOException {
+        Path maps = dir.resolve("maps");
+        assertEquals("linux", Native.linuxSystem(maps, () -> null));
+        assertEquals("linux", Native.linuxSystem(maps, () -> ""));
+        Files.writeString(maps, "1000 r-xp /opt/app\n");
+        assertEquals("linux", Native.linuxSystem(maps, () -> null));
+        Files.writeString(maps, "1000 r-xp /lib/ld-musl-x86_64.so.1\n");
+        assertEquals("linux-musl", Native.linuxSystem(maps, () -> null));
     }
 
     @Test

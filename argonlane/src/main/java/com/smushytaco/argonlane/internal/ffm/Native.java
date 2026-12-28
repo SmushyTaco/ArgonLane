@@ -45,6 +45,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 
 import static java.lang.foreign.ValueLayout.*;
 
@@ -83,13 +84,16 @@ public final class Native implements NativeProbe.PageLock {
     private final Linker linker = Linker.nativeLinker();
 
     /**
-     * Prefer the running JVM's interpreter over compatibility libraries on disk.
-     * @param mappings process mappings, if procfs is available
-     * @param metadata JDK release file for restricted environments
-     * @return the Linux resource prefix for the active C library
+     * Identifies the running process's C library from its mapped interpreter.
+     * Consults the JDK release file only if the mappings are inconclusive and
+     * a Java home is available. Standalone native executables may have neither.
+     *
+     * @param mappings path to the process mappings in procfs
+     * @param javaHome supplies the Java home directory, or null when absent
+     * @return the Linux resource prefix, defaulting to glibc without either signal
      */
     @SuppressWarnings("java:S1192")
-    static String linuxSystem(Path mappings, Path metadata) {
+    static String linuxSystem(Path mappings, Supplier<@Nullable String> javaHome) {
         try (var maps = Files.newBufferedReader(mappings, StandardCharsets.ISO_8859_1)) {
             String line;
             while ((line = maps.readLine()) != null) {
@@ -101,7 +105,9 @@ public final class Native implements NativeProbe.PageLock {
         } catch (IOException _) {
             // Sandboxed JVMs can lack procfs. Fall back to the JDK's build metadata.
         }
-        try (var release = Files.newInputStream(metadata)) {
+        String home = javaHome.get();
+        if (home == null || home.isBlank()) return "linux";
+        try (var release = Files.newInputStream(Path.of(home, "release"))) {
             var info = new Properties();
             info.load(release);
             if ("musl".equals(info.getProperty("LIBC", "").replace("\"", ""))) return "linux-musl";
@@ -116,7 +122,7 @@ public final class Native implements NativeProbe.PageLock {
         String os = System.getProperty("os.name", "unknown").toLowerCase(Locale.ROOT);
         String arch = System.getProperty("os.arch", "unknown").toLowerCase(Locale.ROOT);
         String system = switch (os) {
-            case "linux" -> linuxSystem(Path.of("/proc/self/maps"), Path.of(System.getProperty("java.home"), "release"));
+            case "linux" -> linuxSystem(Path.of("/proc/self/maps"), () -> System.getProperty("java.home"));
             case "freebsd" -> os;
             case String name when name.startsWith("windows") -> "windows";
             case String name when name.startsWith("mac") -> "macos";
