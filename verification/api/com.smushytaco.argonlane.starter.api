@@ -1,0 +1,5 @@
+module com.smushytaco.argonlane.starter
+requires [TRANSITIVE] com.smushytaco.argonlane.boot
+requires [MANDATED] java.base
+requires [STATIC] org.jspecify
+nullness module-info @NullMarked

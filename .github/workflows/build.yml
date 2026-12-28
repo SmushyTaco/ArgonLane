@@ -1,0 +1,351 @@
+name: Verify ArgonLane
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  advisories:
+    uses: ./.github/workflows/advisories.yml
+
+  native:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-26.04, target: linux-x64 }
+          - { os: ubuntu-26.04-arm, target: linux-arm64 }
+          - { os: ubuntu-26.04, target: linux-musl-x64, musl: true }
+          - { os: ubuntu-26.04-arm, target: linux-musl-arm64, musl: true }
+          - { os: macos-15, target: macos-arm64 }
+          - { os: macos-15-intel, target: macos-x64 }
+          - { os: windows-2025, target: windows-x64 }
+          - { os: windows-11-arm, target: windows-arm64 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Linux LLVM tools
+        if: runner.os == 'Linux' && !matrix.musl
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Select LLVM Clang and Mach-O LLD
+        if: runner.os == 'macOS'
+        run: |
+          brew install llvm lld
+          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
+      - name: Select Windows LLVM
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Get-Command lld-link -ErrorAction SilentlyContinue)) {
+            "C:\Program Files\LLVM\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+          }
+      - name: Build, test and reproduce the bridge on Alpine
+        if: matrix.musl
+        run: |
+          docker run --rm -v "$PWD:/workspace/ArgonLane" -w /workspace/ArgonLane rust:1-alpine3.23 sh -ec '
+            apk add --no-cache clang lld musl-dev nodejs
+            node argonlane-native/tools/native_build.mjs ${{ matrix.target }}
+          '
+      - name: Test the host bridge and compare clean LLVM builds
+        if: ${{ !matrix.musl }}
+        run: node argonlane-native/tools/native_build.mjs ${{ matrix.target }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.target }}
+          path: native-bundle/
+          if-no-files-found: error
+
+  native-freebsd:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, target: freebsd-x64 }
+          - { arch: aarch64, target: freebsd-arm64 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.2'
+          arch: ${{ matrix.arch }}
+          copyback: true
+          prepare: ASSUME_ALWAYS_YES=yes pkg install -y rust
+          run: |
+            set -eu
+            cd argonlane-native
+            export CARGO_TARGET_DIR=/tmp/cargo-target
+            mkdir -p "$CARGO_TARGET_DIR"
+            rustc -Clinker=clang -Clink-arg=-fuse-ld=lld --edition=2024 --test tools/native_build.rs --out-dir "$CARGO_TARGET_DIR" --crate-name native_build_tests
+            "$CARGO_TARGET_DIR/native_build_tests"
+            rustc -Clinker=clang -Clink-arg=-fuse-ld=lld --edition=2024 tools/native_build.rs --out-dir "$CARGO_TARGET_DIR"
+            "$CARGO_TARGET_DIR/native_build" test-sdk
+            "$CARGO_TARGET_DIR/native_build" debug-test
+            "$CARGO_TARGET_DIR/native_build" test
+            "$CARGO_TARGET_DIR/native_build" build
+            "$CARGO_TARGET_DIR/native_build" reproduce
+            mkdir -p ../native-bundle/${{ matrix.target }}
+            rustc -vV > ../native-bundle/${{ matrix.target }}/rustc.txt
+            cp "$CARGO_TARGET_DIR/remapped/release/libargonlane.so" ../native-bundle/${{ matrix.target }}/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-${{ matrix.target }}
+          path: native-bundle/
+          if-no-files-found: error
+
+  assemble:
+    needs: [native, native-freebsd]
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: temurin
+          cache: gradle
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: native-*
+          merge-multiple: true
+          path: native-bundle
+      - name: Bind each native binary and compiler report to its target
+        run: node argonlane-native/tools/native_build.mjs manifest
+      - name: Install the LLVM linker for the local cache checks
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Check the JCE release decision without publishing
+        run: bash .github/check-jce-mode.sh
+      - name: Check documentation links and guide navigation
+        run: node --test .github/docs.test.mjs .github/native-matrix.test.mjs
+      - name: Verify local Cargo configuration changes and packaged digests
+        run: node --test .github/native-cache.test.mjs
+      - name: Check universal JARs and stage publications
+        run: bash ./gradlew -Puniversal build prepareKotlinIdeaImport preparePlatformTests
+      - name: Verify staged Java, Kotlin and Spring consumers, JPMS descriptors and jlink
+        run: |
+          bash ./gradlew -Puniversal :argonlane-consumers:check :argonlane-consumers:prepareGraalvmConsumers
+          cp -R verification/consumers/build/graalvm-consumers build/platform-tests/consumers
+      - uses: actions/upload-artifact@v7
+        with:
+          name: platform-tests
+          path: build/platform-tests/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: argonlane-native-bundle
+          path: native-bundle/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: diagnostics-${{ github.job }}-build-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          path: |
+            **/reports/**
+            **/test-results/**
+            **/hs_err_pid*.log
+            **/svm_err*.md
+
+  attest:
+    if: needs.advisories.result == 'success' && github.event_name != 'pull_request' && (github.ref_name == github.event.repository.default_branch || github.ref_type == 'tag')
+    needs: [advisories, assemble, jvm, freebsd, native-image]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: argonlane-native-bundle
+          path: native-bundle
+      - name: Check downloaded subjects
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {strict as assert} from 'node:assert';
+          const entries = readFileSync('native-bundle/SHA256SUMS', 'utf8').trimEnd().split('\n');
+          assert.equal(entries.length, 20);
+          for (const entry of entries) {
+            const [sum, file] = entry.split('  ');
+            assert.match(file, /^(windows|macos|linux|linux-musl|freebsd)-(x64|arm64)\/(argonlane\.dll|libargonlane\.(dylib|so)|rustc\.txt)$/);
+            assert.equal(createHash('sha256').update(readFileSync('native-bundle/' + file)).digest('hex'), sum);
+          }
+          NODE
+      - uses: actions/attest@v4
+        with:
+          subject-path: |
+            native-bundle/SHA256SUMS
+            native-bundle/*/*
+
+  jvm:
+    needs: assemble
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-26.04, target: linux-x64 }
+          - { os: ubuntu-26.04-arm, target: linux-arm64 }
+          - { os: ubuntu-26.04, target: linux-musl-x64, musl: true }
+          - { os: ubuntu-26.04-arm, target: linux-musl-arm64, musl: true }
+          - { os: macos-15, target: macos-arm64 }
+          - { os: macos-15-intel, target: macos-x64 }
+          - { os: windows-2025, target: windows-x64 }
+          - { os: windows-11-arm, target: windows-arm64 }
+    steps:
+      - uses: actions/setup-java@v6
+        if: ${{ !matrix.musl }}
+        with:
+          java-version: '25'
+          distribution: ${{ matrix.target == 'windows-arm64' && 'microsoft' || 'temurin' }}
+          architecture: ${{ endsWith(matrix.target, 'arm64') && 'aarch64' || 'x64' }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: platform-tests
+          path: platform-tests
+      - name: Exercise the universal JAR on Alpine with a musl JVM
+        if: matrix.musl
+        working-directory: platform-tests
+        run: |
+          docker run --rm -v "$PWD:/tests" -w /tests eclipse-temurin:25-jdk-alpine-3.23 sh -ec '
+            apk add --no-cache libgcc
+            java --enable-native-access=ALL-UNNAMED -Dargonlane.test.platform=${{ matrix.target }} \
+              -cp "tests:lib/*" org.junit.platform.console.ConsoleLauncher execute --scan-class-path=tests \
+              --fail-if-no-tests --reports-dir=reports --details=summary
+          '
+      - if: runner.os != 'Windows' && !matrix.musl
+        working-directory: platform-tests
+        run: java --enable-native-access=ALL-UNNAMED -Dargonlane.test.platform=${{ matrix.target }} -cp 'tests:lib/*' org.junit.platform.console.ConsoleLauncher execute --scan-class-path=tests --fail-if-no-tests --reports-dir=reports --details=summary
+      - if: runner.os == 'Windows'
+        working-directory: platform-tests
+        run: java --enable-native-access=ALL-UNNAMED '-Dargonlane.test.platform=${{ matrix.target }}' -cp 'tests;lib/*' org.junit.platform.console.ConsoleLauncher execute --scan-class-path=tests --fail-if-no-tests --reports-dir=reports --details=summary
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: diagnostics-${{ github.job }}-${{ matrix.target || 'build' }}-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          path: |
+            **/reports/**
+            **/test-results/**
+            **/hs_err_pid*.log
+            **/svm_err*.md
+
+  freebsd:
+    needs: assemble
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, target: freebsd-x64 }
+          - { arch: aarch64, target: freebsd-arm64 }
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: platform-tests
+          path: platform-tests
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.2'
+          arch: ${{ matrix.arch }}
+          copyback: true
+          prepare: ASSUME_ALWAYS_YES=yes pkg install -y openjdk25
+          run: |
+            set -eu
+            cd platform-tests
+            /usr/local/openjdk25/bin/java --enable-native-access=ALL-UNNAMED -Dargonlane.test.platform=${{ matrix.target }} -cp 'tests:lib/*' org.junit.platform.console.ConsoleLauncher execute --scan-class-path=tests --fail-if-no-tests --reports-dir=reports --details=summary
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: diagnostics-${{ github.job }}-${{ matrix.target || 'build' }}-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          path: |
+            **/reports/**
+            **/test-results/**
+            **/hs_err_pid*.log
+            **/svm_err*.md
+
+  native-image:
+    needs: assemble
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-26.04, target: linux-x64 }
+          - { os: ubuntu-26.04-arm, target: linux-arm64 }
+          - { os: macos-15, target: macos-arm64 }
+          - { os: windows-2025, target: windows-x64 }
+    steps:
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          distribution: graalvm
+          java-version: '25'
+      - uses: actions/download-artifact@v8
+        with:
+          name: platform-tests
+          path: platform-tests
+      - name: Verify staged modules, fully linked clients and hybrid Spring Boot on the GraalVM JVM
+        working-directory: platform-tests
+        shell: bash
+        run: |
+          separator=:
+          if [[ "$RUNNER_OS" == 'Windows' ]]; then separator=';'; fi
+          java -Dconsumer.bundle=consumers -cp "consumers/tests${separator}lib/*" \
+            org.junit.platform.console.ConsoleLauncher execute \
+            --select-class=verification.ModuleIntegrationTest --fail-if-no-tests \
+            --reports-dir=reports/jpms --details=tree
+      - name: Verify JFR on the GraalVM JVM
+        working-directory: platform-tests
+        shell: bash
+        run: |
+          separator=:
+          if [[ "$RUNNER_OS" == 'Windows' ]]; then separator=';'; fi
+          jars=(lib/argonlane-[0-9]*.jar)
+          java --enable-native-access=ALL-UNNAMED \
+            -XX:StartFlightRecording=settings=argonlane.jfc,filename=jvm.jfr,dumponexit=true \
+            -cp "tests${separator}${jars[0]}" com.smushytaco.argonlane.jfr.NativeImageSmoke
+          java -cp tests com.smushytaco.argonlane.jfr.NativeImageRecording jvm.jfr
+      - name: Verify all six events in Native Image on Linux and macOS
+        if: runner.os != 'Windows'
+        working-directory: platform-tests
+        shell: bash
+        run: |
+          jars=(lib/argonlane-[0-9]*.jar)
+          native-image --no-fallback -Ob --enable-native-access=ALL-UNNAMED --enable-monitoring=jfr \
+            -cp "tests:${jars[0]}" com.smushytaco.argonlane.jfr.NativeImageSmoke smoke
+          ./smoke -XX:StartFlightRecording=settings=argonlane.jfc,filename=smoke.jfr,dumponexit=true
+          java -cp tests com.smushytaco.argonlane.jfr.NativeImageRecording smoke.jfr
+      # GraalVM 25.0 has no Windows Native Image recorder. Exercise the optional linkage here.
+      - name: Run the same native workload without JFR on Windows
+        if: runner.os == 'Windows'
+        working-directory: platform-tests
+        shell: pwsh
+        run: |
+          $jar = (Get-ChildItem lib -Filter 'argonlane-*.jar' | Where-Object Name -Match '^argonlane-[0-9]').FullName
+          native-image.cmd --no-fallback -Ob --enable-native-access=ALL-UNNAMED -cp "tests;$jar" com.smushytaco.argonlane.jfr.NativeImageSmoke smoke
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\smoke.exe
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: diagnostics-${{ github.job }}-${{ matrix.target || 'build' }}-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          path: |
+            **/reports/**
+            **/test-results/**
+            **/hs_err_pid*.log
+            **/svm_err*.md
+            platform-tests/*.jfr

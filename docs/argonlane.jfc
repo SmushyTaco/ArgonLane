@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration version="2.0" label="ArgonLane" description="Record the six ArgonLane event types." provider="ArgonLane">
+  <event name="com.smushytaco.argonlane.NativeLoad">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">false</setting>
+    <setting name="threshold">0 ns</setting>
+  </event>
+  <event name="com.smushytaco.argonlane.Operation">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">false</setting>
+    <setting name="threshold">0 ns</setting>
+  </event>
+  <event name="com.smushytaco.argonlane.QueueWait">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">false</setting>
+    <setting name="threshold">0 ns</setting>
+  </event>
+  <event name="com.smushytaco.argonlane.Workspace">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">false</setting>
+  </event>
+  <event name="com.smushytaco.argonlane.Rejection">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">false</setting>
+  </event>
+  <event name="com.smushytaco.argonlane.Failure">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">false</setting>
+  </event>
+</configuration>

@@ -1,0 +1,8 @@
+module com.smushytaco.argonlane.kotlin
+exports com.smushytaco.argonlane.kotlin
+requires [TRANSITIVE] com.smushytaco.argonlane
+requires [STATIC] com.smushytaco.argonlane.spring
+requires [MANDATED] java.base
+requires [TRANSITIVE] kotlin.stdlib
+requires [STATIC] org.jspecify
+nullness module-info @NullMarked

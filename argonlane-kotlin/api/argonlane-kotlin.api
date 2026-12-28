@@ -1,0 +1,469 @@
+public final class com/smushytaco/argonlane/kotlin/Argon2Config : com/smushytaco/argonlane/kotlin/Argon2ParametersConfig {
+	public final fun getKeyring ()Lcom/smushytaco/argonlane/password/PepperKeyring;
+	public final fun getRuntime ()Lcom/smushytaco/argonlane/Argon2Runtime;
+	public final fun getSaltLength ()I
+	public final fun getSecret ()Lcom/smushytaco/argonlane/Secret;
+	public final fun getSecureRandom ()Ljava/security/SecureRandom;
+	public final fun getVerificationPolicy ()Lcom/smushytaco/argonlane/config/VerificationPolicy;
+	public final fun profile (Lcom/smushytaco/argonlane/password/PasswordProfile;)V
+	public final fun setKeyring (Lcom/smushytaco/argonlane/password/PepperKeyring;)V
+	public final fun setRuntime (Lcom/smushytaco/argonlane/Argon2Runtime;)V
+	public final fun setSaltLength (I)V
+	public final fun setSecret (Lcom/smushytaco/argonlane/Secret;)V
+	public final fun setSecureRandom (Ljava/security/SecureRandom;)V
+	public final fun setVerificationPolicy (Lcom/smushytaco/argonlane/config/VerificationPolicy;)V
+}
+
+public class com/smushytaco/argonlane/kotlin/Argon2ParametersConfig {
+	public final fun clearAssociatedData ()V
+	public final fun clearKeyId ()V
+	public final fun getAlgorithm ()Lcom/smushytaco/argonlane/config/Algorithm;
+	public final fun getAssociatedData ()Lcom/smushytaco/argonlane/config/AssociatedData;
+	public final fun getIterations ()J
+	public final fun getKeyId ()Lcom/smushytaco/argonlane/config/KeyId;
+	public final fun getMemory ()Lcom/smushytaco/argonlane/memory/MemorySize;
+	public final fun getOutputLength ()Ljava/lang/Long;
+	public final fun getParallelism ()I
+	public final fun getVersion ()Lcom/smushytaco/argonlane/config/Version;
+	public final fun setAlgorithm (Lcom/smushytaco/argonlane/config/Algorithm;)V
+	public final fun setAssociatedData (Lcom/smushytaco/argonlane/config/AssociatedData;)V
+	public final fun setIterations (J)V
+	public final fun setKeyId (Lcom/smushytaco/argonlane/config/KeyId;)V
+	public final fun setMemory (Lcom/smushytaco/argonlane/memory/MemorySize;)V
+	public final fun setOutputLength (Ljava/lang/Long;)V
+	public final fun setParallelism (I)V
+	public final fun setVersion (Lcom/smushytaco/argonlane/config/Version;)V
+}
+
+public final class com/smushytaco/argonlane/kotlin/Argon2RuntimeConfig {
+	public final fun getAdjustMemoryLockLimits ()Z
+	public final fun getAdmissionTimeout ()Ljava/time/Duration;
+	public final fun getDerivedKeyMemoryBudget ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public final fun getDerivedKeyMemoryLock ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public final fun getListener ()Lcom/smushytaco/argonlane/listener/Argon2Listener;
+	public final fun getMaxCachedMemory ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+	public final fun getMaxCachedWorkspaces ()I
+	public final fun getMaxConcurrentOperations ()I
+	public final fun getMaxQueuedOperations ()I
+	public final fun getMemoryLockAllowance ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+	public final fun getPepperMemoryBudget ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public final fun getPepperMemoryLock ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public final fun getSensitiveMemoryBudget ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public final fun getTemporaryMemoryBudget ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public final fun getTemporaryMemoryLock ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public final fun getWorkerScheduling ()Lcom/smushytaco/argonlane/config/WorkerScheduling;
+	public final fun getWorkerThreads ()I
+	public final fun getWorkspaceIdleTimeout ()Ljava/time/Duration;
+	public final fun getWorkspaceMemoryBudget ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+	public final fun getWorkspaceMemoryLock ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public final fun getWorkspacePooling ()Z
+	public final fun maxCachedMemory (Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;)V
+	public final fun maxCachedWorkspaces (I)V
+	public final fun maxCachedWorkspaces (Lcom/smushytaco/argonlane/memory/Automatic;)V
+	public final fun maxConcurrentOperations (I)V
+	public final fun maxConcurrentOperations (Lcom/smushytaco/argonlane/memory/Automatic;)V
+	public final fun memoryLockAllowance (Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;)V
+	public final fun setAdjustMemoryLockLimits (Z)V
+	public final fun setAdmissionTimeout (Ljava/time/Duration;)V
+	public final fun setDerivedKeyMemoryBudget (Lcom/smushytaco/argonlane/memory/MemoryBudget;)V
+	public final fun setDerivedKeyMemoryLock (Lcom/smushytaco/argonlane/memory/MemoryLock;)V
+	public final fun setListener (Lcom/smushytaco/argonlane/listener/Argon2Listener;)V
+	public final fun setMaxCachedMemory (Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;)V
+	public final fun setMaxCachedWorkspaces (I)V
+	public final fun setMaxConcurrentOperations (I)V
+	public final fun setMaxQueuedOperations (I)V
+	public final fun setMemoryLockAllowance (Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;)V
+	public final fun setPepperMemoryBudget (Lcom/smushytaco/argonlane/memory/MemoryBudget;)V
+	public final fun setPepperMemoryLock (Lcom/smushytaco/argonlane/memory/MemoryLock;)V
+	public final fun setSensitiveMemoryBudget (Lcom/smushytaco/argonlane/memory/MemoryBudget;)V
+	public final fun setTemporaryMemoryBudget (Lcom/smushytaco/argonlane/memory/MemoryBudget;)V
+	public final fun setTemporaryMemoryLock (Lcom/smushytaco/argonlane/memory/MemoryLock;)V
+	public final fun setWorkerScheduling (Lcom/smushytaco/argonlane/config/WorkerScheduling;)V
+	public final fun setWorkerThreads (I)V
+	public final fun setWorkspaceIdleTimeout (Ljava/time/Duration;)V
+	public final fun setWorkspaceMemoryBudget (Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;)V
+	public final fun setWorkspaceMemoryLock (Lcom/smushytaco/argonlane/memory/MemoryLock;)V
+	public final fun setWorkspacePooling (Z)V
+	public final fun sustainedLoad ()V
+	public final fun sustainedLoad (Z)V
+	public final fun workerScheduling (Lcom/smushytaco/argonlane/config/WorkerScheduling;)V
+	public final fun workerScheduling (Lcom/smushytaco/argonlane/memory/Automatic;)V
+	public final fun workerThreads (I)V
+	public final fun workerThreads (Lcom/smushytaco/argonlane/memory/Automatic;)V
+	public final fun workspaceMemoryBudget (Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;)V
+	public final fun workspacePooling (Lcom/smushytaco/argonlane/memory/Automatic;)V
+	public final fun workspacePooling (Z)V
+}
+
+public abstract interface annotation class com/smushytaco/argonlane/kotlin/ArgonLaneDsl : java/lang/annotation/Annotation {
+}
+
+public final class com/smushytaco/argonlane/kotlin/ArgonLaneKt {
+	public static final fun argon2 (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/Argon2;
+	public static synthetic fun argon2$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/Argon2;
+	public static final fun argon2Parameters (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+	public static synthetic fun argon2Parameters$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+	public static final fun argon2Runtime (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/Argon2Runtime;
+	public static synthetic fun argon2Runtime$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/Argon2Runtime;
+	public static final fun argon2d (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/Argon2;
+	public static synthetic fun argon2d$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/Argon2;
+	public static final fun argon2i (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/Argon2;
+	public static synthetic fun argon2i$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/Argon2;
+	public static final fun argon2id (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/Argon2;
+	public static synthetic fun argon2id$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/Argon2;
+	public static final fun verificationPolicy (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/config/VerificationPolicy;
+	public static synthetic fun verificationPolicy$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/config/VerificationPolicy;
+}
+
+public final class com/smushytaco/argonlane/kotlin/EngineConfigKt {
+	public static final fun getFields (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/config/Argon2ParameterFields;
+	public static final fun getOutputLengthOrNull (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Ljava/lang/Long;
+	public static final fun parseArgon2ParameterFields (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/Argon2ParameterFields;
+	public static final fun resolve (Lcom/smushytaco/argonlane/config/Argon2ParameterFields;Lcom/smushytaco/argonlane/config/Algorithm;Lcom/smushytaco/argonlane/config/Version;Ljava/lang/Long;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+}
+
+public final class com/smushytaco/argonlane/kotlin/MemoryLockingKt {
+	public static final fun getAdjustMemoryLockLimits (Lcom/smushytaco/argonlane/Argon2Runtime;)Z
+	public static final fun getDerivedKeyMemoryBudget (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun getDerivedKeyMemoryLock (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public static final fun getDerivedKeyMemoryStats (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+	public static final fun getLimitsOrNull (Lcom/smushytaco/argonlane/platform/MemoryLockDiagnostics;)Lcom/smushytaco/argonlane/platform/MemoryLockLimits;
+	public static final fun getMemoryLockAdjustment (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+	public static final fun getMemoryLockAllowance (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+	public static final fun getMemoryLockDiagnostics (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/platform/MemoryLockDiagnostics;
+	public static final fun getMemoryLockResult (Lcom/smushytaco/argonlane/Secret;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+	public static final fun getMemoryLockResult (Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+	public static final fun getMemoryLockResult (Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+	public static final fun getOsErrorOrNull (Lcom/smushytaco/argonlane/platform/MemoryLockResult;)Ljava/lang/Integer;
+	public static final fun getPepperMemoryBudget (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun getPepperMemoryLock (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public static final fun getPepperMemoryStats (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+	public static final fun getSensitiveMemoryBudget (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun getSensitiveMemoryStats (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+	public static final fun getTemporaryMemoryBudget (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun getTemporaryMemoryLock (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public static final fun getTemporaryMemoryStats (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+	public static final fun getWorkspaceMemoryLock (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryLock;
+	public static final fun probeMemoryLock (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+}
+
+public final class com/smushytaco/argonlane/kotlin/MemorySizesKt {
+	public static final fun compareTo (Lcom/smushytaco/argonlane/memory/MemoryAmount;Lcom/smushytaco/argonlane/memory/MemoryAmount;)I
+	public static final fun div (Lcom/smushytaco/argonlane/memory/MemorySize;I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun div (Lcom/smushytaco/argonlane/memory/MemorySize;J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun divAssign (Lcom/smushytaco/argonlane/memory/MutableMemorySize;I)V
+	public static final fun divAssign (Lcom/smushytaco/argonlane/memory/MutableMemorySize;J)V
+	public static final fun getAllocationSize (Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getAllocationSize (Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getBytes (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getBytes (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getEB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getEB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getEiB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getEiB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getFiniteAmountOrNull (Lcom/smushytaco/argonlane/memory/MemoryBudgetSettingInput;)Lcom/smushytaco/argonlane/memory/MemoryAmount;
+	public static final fun getFiniteAmountOrNull (Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+	public static final fun getFiniteSizeOrNull (Lcom/smushytaco/argonlane/memory/MemoryBudgetSettingInput;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getGB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getGB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getGiB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getGiB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getKB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getKB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getKiB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getKiB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMaxCachedMemorySetting (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+	public static final fun getMaxMemory (Lcom/smushytaco/argonlane/config/VerificationPolicy;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMaxPasswordSize (Lcom/smushytaco/argonlane/config/VerificationPolicy;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMemory (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMiB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getMiB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getPB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getPB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getPiB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getPiB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getSize (Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getSize (Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getTB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getTB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getTiB (I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getTiB (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getWorkspaceCharge (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getWorkspaceMemoryBudget (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun getWorkspaceMemoryBudgetSetting (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+	public static final fun getWorkspaceOverhead (Lcom/smushytaco/argonlane/report/Statistics;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun getWorkspaceSize (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun minusAssign (Lcom/smushytaco/argonlane/memory/MutableMemorySize;Lcom/smushytaco/argonlane/memory/MemoryAmount;)V
+	public static final fun plusAssign (Lcom/smushytaco/argonlane/memory/MutableMemorySize;Lcom/smushytaco/argonlane/memory/MemoryAmount;)V
+	public static final fun times (ILcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun times (JLcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun times (Lcom/smushytaco/argonlane/memory/MemorySize;I)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun times (Lcom/smushytaco/argonlane/memory/MemorySize;J)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun timesAssign (Lcom/smushytaco/argonlane/memory/MutableMemorySize;I)V
+	public static final fun timesAssign (Lcom/smushytaco/argonlane/memory/MutableMemorySize;J)V
+	public static final fun toMemoryBudget (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun toMemoryBudgetSetting (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+	public static final fun toMemoryLockAllowance (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+	public static final fun toMemorySize (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemorySize;
+	public static final fun toMutableMemoryBudget (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemoryBudget;
+	public static final fun toMutableMemoryBudgetSetting (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+	public static final fun toMutableMemoryLockAllowance (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemoryLockAllowance;
+	public static final fun toMutableMemorySize (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+}
+
+public final class com/smushytaco/argonlane/kotlin/MigrationConfigKt {
+	public static final fun migrationPolicy (Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/migration/MigrationPolicy;
+	public static final fun migrationPolicy (ZZZ)Lcom/smushytaco/argonlane/migration/MigrationPolicy;
+	public static synthetic fun migrationPolicy$default (ZZZILjava/lang/Object;)Lcom/smushytaco/argonlane/migration/MigrationPolicy;
+	public static final fun passwordMigration (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Argon2;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static synthetic fun passwordMigration$default (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Argon2;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+}
+
+public final class com/smushytaco/argonlane/kotlin/MigrationKt {
+	public static final fun canUpgradeAutomatically (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;)Z
+	public static final fun canUpgradeAutomatically (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+	public static final fun canUpgradeAutomatically (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;Ljava/nio/charset/Charset;)Z
+	public static final fun copy (Lcom/smushytaco/argonlane/migration/PasswordMigration;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static final fun getAdmissionFailureOrNull (Lcom/smushytaco/argonlane/migration/MigrationDiagnostics;)Lcom/smushytaco/argonlane/platform/FailureReason;
+	public static final fun getAppliedReductions (Lcom/smushytaco/argonlane/migration/CostOutcome;)Ljava/util/Set;
+	public static final fun getAssessmentOrNull (Lcom/smushytaco/argonlane/migration/MigrationDecision;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun getAssessmentOrNull (Lcom/smushytaco/argonlane/migration/MigrationOutcome;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun getDeferralReasonOrNull (Lcom/smushytaco/argonlane/migration/MigrationDiagnostics;)Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+	public static final fun getEngineChangeRequested (Lcom/smushytaco/argonlane/migration/MigrationIntent;)Z
+	public static final fun getPasswordProfile (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+	public static final fun getPasswordProfile (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+	public static final fun getPlanOrNull (Lcom/smushytaco/argonlane/migration/MigrationDecision;)Lcom/smushytaco/argonlane/migration/RehashPlan;
+	public static final fun getReductions (Lcom/smushytaco/argonlane/migration/CostComparison;)Ljava/util/Set;
+	public static final fun getReplacementGenerated (Lcom/smushytaco/argonlane/migration/CostOutcome;)Z
+	public static final fun getReplacementOrNull (Lcom/smushytaco/argonlane/migration/MigrationResult;)Ljava/lang/String;
+	public static final fun getRetainedProfile (Lcom/smushytaco/argonlane/migration/CostOutcome;)Z
+	public static final fun getRouteChangeRequested (Lcom/smushytaco/argonlane/migration/MigrationIntent;)Z
+	public static final fun getSourceViolationOrNull (Lcom/smushytaco/argonlane/migration/MigrationDecision;)Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+	public static final fun getViolationOrNull (Lcom/smushytaco/argonlane/migration/MigrationDiagnostics;)Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+	public static final fun getWasDowngraded (Lcom/smushytaco/argonlane/migration/CostOutcome;)Z
+	public static final fun getWouldDowngrade (Lcom/smushytaco/argonlane/migration/CostComparison;)Z
+	public static final fun isAuthenticated (Lcom/smushytaco/argonlane/migration/MigrationResult;)Z
+	public static final fun isSourceBudgetExceeded (Lcom/smushytaco/argonlane/migration/MigrationDecision;)Z
+	public static final fun migrationTo (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static final fun migrationWithin (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static final fun passwordProfile (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+	public static final fun planMigration (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;)Lcom/smushytaco/argonlane/migration/MigrationDecision;
+	public static final fun planMigration (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/MigrationDecision;
+	public static final fun planMigration (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/MigrationDecision;
+	public static final fun planMigrationOrNull (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;)Lcom/smushytaco/argonlane/migration/RehashPlan;
+	public static final fun planMigrationOrNull (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashPlan;
+	public static final fun planMigrationOrNull (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/migration/PasswordMigration;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashPlan;
+	public static final fun toReport (Lcom/smushytaco/argonlane/migration/MigrationResult;)Lcom/smushytaco/argonlane/migration/MigrationReport;
+}
+
+public final class com/smushytaco/argonlane/kotlin/PasswordHashesKt {
+	public static final fun asPasswordEncoding (Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+	public static final fun getAlgorithm (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/config/Algorithm;
+	public static final fun getAssociatedData (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/config/AssociatedData;
+	public static final fun getCharsetOrNull (Lcom/smushytaco/argonlane/password/PasswordEncoding;)Ljava/nio/charset/Charset;
+	public static final fun getEncodedLength (Lcom/smushytaco/argonlane/password/PasswordHash;)I
+	public static final fun getExplicitParametersOrNull (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+	public static final fun getExplicitVersionOrNull (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/config/Version;
+	public static final fun getFields (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/config/Argon2ParameterFields;
+	public static final fun getIterations (Lcom/smushytaco/argonlane/password/PasswordHash;)J
+	public static final fun getKeyId (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/config/KeyId;
+	public static final fun getParallelism (Lcom/smushytaco/argonlane/password/PasswordHash;)I
+	public static final fun getSaltLength (Lcom/smushytaco/argonlane/password/PasswordHash;)I
+	public static final fun getTagLength (Lcom/smushytaco/argonlane/password/PasswordHash;)I
+	public static final fun getTagLength (Lcom/smushytaco/argonlane/password/PasswordProfile;)I
+	public static final fun parseArgon2Hash (Ljava/lang/String;)Lcom/smushytaco/argonlane/password/PasswordHash;
+	public static final fun parseArgon2HashOrNull (Ljava/lang/String;)Lcom/smushytaco/argonlane/password/PasswordHash;
+}
+
+public final class com/smushytaco/argonlane/kotlin/PasswordMigrationConfig {
+	public final fun getDestinationCharset ()Ljava/nio/charset/Charset;
+	public final fun getDestinationEncoding ()Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+	public final fun getPolicy ()Lcom/smushytaco/argonlane/migration/MigrationPolicy;
+	public final fun getRouteChanged ()Z
+	public final fun getSourceCharset ()Ljava/nio/charset/Charset;
+	public final fun getSourceEncoding ()Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+	public final fun setDestinationCharset (Ljava/nio/charset/Charset;)V
+	public final fun setDestinationEncoding (Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;)V
+	public final fun setPolicy (Lcom/smushytaco/argonlane/migration/MigrationPolicy;)V
+	public final fun setRouteChanged (Z)V
+	public final fun setSourceCharset (Ljava/nio/charset/Charset;)V
+	public final fun setSourceEncoding (Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;)V
+}
+
+public final class com/smushytaco/argonlane/kotlin/PasswordToolsKt {
+	public static final fun calibrateIterations-8Mi8wO0 (Lcom/smushytaco/argonlane/Argon2;JLjava/lang/Long;)Lcom/smushytaco/argonlane/report/IterationCalibration;
+	public static synthetic fun calibrateIterations-8Mi8wO0$default (Lcom/smushytaco/argonlane/Argon2;JLjava/lang/Long;ILjava/lang/Object;)Lcom/smushytaco/argonlane/report/IterationCalibration;
+	public static final fun hashIfRecommendedOrNull (Lcom/smushytaco/argonlane/migration/RehashPlan;[CLjava/nio/charset/Charset;)Lcom/smushytaco/argonlane/password/PasswordHash;
+	public static final fun matchesRaw ([BLcom/smushytaco/argonlane/Argon2;[B[B)Z
+	public static final fun matchesRaw ([BLcom/smushytaco/argonlane/Argon2;[C[BLjava/nio/charset/Charset;)Z
+	public static synthetic fun matchesRaw$default ([BLcom/smushytaco/argonlane/Argon2;[C[BLjava/nio/charset/Charset;ILjava/lang/Object;)Z
+	public static final fun migrationTo (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static synthetic fun migrationTo$default (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;Ljava/nio/charset/Charset;ILjava/lang/Object;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static final fun migrationWithin (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static synthetic fun migrationWithin$default (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;Ljava/nio/charset/Charset;ILjava/lang/Object;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+	public static final fun wipe (Ljava/lang/foreign/MemorySegment;)V
+	public static final fun wipe (Ljava/nio/ByteBuffer;)V
+	public static final fun wipe (Ljava/nio/CharBuffer;)V
+	public static final fun wipe ([B)V
+	public static final fun wipe ([C)V
+	public static final fun withDerivedKey (Lcom/smushytaco/argonlane/Argon2;[CLjava/nio/charset/Charset;[BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withDerivedSecret (Lcom/smushytaco/argonlane/Argon2;[CLjava/nio/charset/Charset;[BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withEncodedPassword ([CLjava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class com/smushytaco/argonlane/kotlin/RehashingKt {
+	public static final fun assessRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun assessRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun getCharsetChanged (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+	public static final fun getDestinationCharsetOrNull (Lcom/smushytaco/argonlane/migration/RehashEncoding;)Ljava/nio/charset/Charset;
+	public static final fun getDestinationEncoding (Lcom/smushytaco/argonlane/migration/RehashEncoding;)Lcom/smushytaco/argonlane/password/PasswordEncoding;
+	public static final fun getEffectiveParameters (Lcom/smushytaco/argonlane/migration/RehashContext;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+	public static final fun getEngineChanged (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+	public static final fun getMigrationIntent (Lcom/smushytaco/argonlane/migration/RehashContext;)Lcom/smushytaco/argonlane/migration/MigrationIntent;
+	public static final fun getNeedsKeyRotation (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+	public static final fun getPreservesSourceProfile (Lcom/smushytaco/argonlane/migration/RehashPlan;)Z
+	public static final fun getReasons (Lcom/smushytaco/argonlane/migration/RehashContext;)Ljava/util/Set;
+	public static final fun getReplacementProfile (Lcom/smushytaco/argonlane/migration/RehashPlan;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+	public static final fun getRequiresKeyRotation (Lcom/smushytaco/argonlane/migration/RehashContext;)Z
+	public static final fun getRequiresReencoding (Lcom/smushytaco/argonlane/migration/RehashEncoding;)Z
+	public static final fun getRouteChanged (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+	public static final fun getSourceCharsetOrNull (Lcom/smushytaco/argonlane/migration/RehashEncoding;)Ljava/nio/charset/Charset;
+	public static final fun getSourceEncoding (Lcom/smushytaco/argonlane/migration/RehashEncoding;)Lcom/smushytaco/argonlane/password/PasswordEncoding;
+	public static final fun getSourceProfile (Lcom/smushytaco/argonlane/migration/RehashContext;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+	public static final fun getStored (Lcom/smushytaco/argonlane/migration/RehashContext;)Lcom/smushytaco/argonlane/password/PasswordHash;
+	public static final fun getTarget (Lcom/smushytaco/argonlane/migration/RehashContext;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+	public static final fun getTargetProfile (Lcom/smushytaco/argonlane/migration/RehashContext;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+	public static final fun getTargetSaltLength (Lcom/smushytaco/argonlane/migration/RehashContext;)I
+	public static final fun hashIfRecommendedOrNull (Lcom/smushytaco/argonlane/migration/RehashPlan;[B)Lcom/smushytaco/argonlane/password/PasswordHash;
+	public static final fun hashIfRecommendedOrNull (Lcom/smushytaco/argonlane/migration/RehashPlan;[C)Lcom/smushytaco/argonlane/password/PasswordHash;
+	public static final fun isMigrationRequested (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+	public static final fun isMigrationRequested (Lcom/smushytaco/argonlane/migration/RehashContext;)Z
+	public static final fun isRecommended (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+	public static final fun needsRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;)Z
+	public static final fun needsRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;)Z
+	public static final fun needsRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+	public static final fun needsRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Z
+	public static final fun needsRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+	public static final fun needsRehash (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Z
+	public static final fun needsRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;)Z
+	public static final fun needsRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;)Z
+	public static final fun needsRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+	public static final fun needsRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Z
+	public static final fun needsRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+	public static final fun needsRehash (Ljava/lang/String;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Z
+}
+
+public final class com/smushytaco/argonlane/kotlin/RuntimeKt {
+	public static final fun copy (Lcom/smushytaco/argonlane/Argon2Runtime;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/Argon2Runtime;
+	public static final fun getAdmissionOverhead (Lcom/smushytaco/argonlane/report/AdmissionReport;)Ljava/time/Duration;
+	public static final fun getAdmissionTimeout (Lcom/smushytaco/argonlane/Argon2Runtime;)Ljava/time/Duration;
+	public static final fun getFailureReasonOrNull (Lcom/smushytaco/argonlane/platform/NativeDiagnostics;)Lcom/smushytaco/argonlane/platform/FailureReason;
+	public static final fun getMaxCachedMemory (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+	public static final fun getMaxCachedWorkspaces (Lcom/smushytaco/argonlane/Argon2Runtime;)I
+	public static final fun getMaxConcurrentOperations (Lcom/smushytaco/argonlane/Argon2Runtime;)I
+	public static final fun getMaxQueuedOperations (Lcom/smushytaco/argonlane/Argon2Runtime;)I
+	public static final fun getQueuedOperations (Lcom/smushytaco/argonlane/Argon2Runtime;)I
+	public static final fun getTotalTime (Lcom/smushytaco/argonlane/report/OperationReport;)Ljava/time/Duration;
+	public static final fun getWaitedInQueue (Lcom/smushytaco/argonlane/report/AdmissionReport;)Z
+	public static final fun getWorkerScheduling (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/config/WorkerScheduling;
+	public static final fun getWorkerThreads (Lcom/smushytaco/argonlane/Argon2Runtime;)I
+	public static final fun getWorkspaceCacheStats (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/report/WorkspaceCacheStats;
+	public static final fun getWorkspaceIdleTimeout (Lcom/smushytaco/argonlane/Argon2Runtime;)Ljava/time/Duration;
+	public static final fun getWorkspacePooling (Lcom/smushytaco/argonlane/Argon2Runtime;)Z
+	public static final fun shutdownSharedRuntime ()V
+}
+
+public final class com/smushytaco/argonlane/kotlin/ScopedResourcesKt {
+	public static final fun allocateArgon2Memory (Ljava/lang/foreign/Arena;Lcom/smushytaco/argonlane/config/Argon2Parameters;)Ljava/lang/foreign/MemorySegment;
+	public static final fun getWorkspaceAlignment (Lcom/smushytaco/argonlane/config/Argon2Parameters;)J
+	public static final fun withBlocks (Lcom/smushytaco/argonlane/Argon2;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withDerivedKey (Lcom/smushytaco/argonlane/Argon2;[B[BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withDerivedKey (Lcom/smushytaco/argonlane/Argon2;[C[BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withDerivedSecret (Lcom/smushytaco/argonlane/Argon2;[B[BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withDerivedSecret (Lcom/smushytaco/argonlane/Argon2;[C[BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withPepper (Lcom/smushytaco/argonlane/Argon2;Ljava/lang/foreign/MemorySegment;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withPepper (Lcom/smushytaco/argonlane/Argon2;[BLkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withRuntime (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun withRuntime$default (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun withSecret (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Secret;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withSecret (Lcom/smushytaco/argonlane/Argon2Runtime;Ljava/lang/foreign/MemorySegment;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withSecret (Lcom/smushytaco/argonlane/Argon2Runtime;[BLkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withView (Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;Lcom/smushytaco/argonlane/config/Argon2Parameters;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withWorkspace (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun withWorkspace (Lcom/smushytaco/argonlane/Argon2;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class com/smushytaco/argonlane/kotlin/SpringVerificationKt {
+	public static final fun acceptBareArgon2 (Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+	public static final fun asAuthenticationProvider (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordMigrator;Lorg/springframework/security/core/userdetails/UserDetailsService;Lcom/smushytaco/argonlane/spring/PasswordUpdateService;Lcom/smushytaco/argonlane/password/PasswordProfile;Lkotlin/jvm/functions/Function1;)Lorg/springframework/security/authentication/AuthenticationProvider;
+	public static synthetic fun asAuthenticationProvider$default (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordMigrator;Lorg/springframework/security/core/userdetails/UserDetailsService;Lcom/smushytaco/argonlane/spring/PasswordUpdateService;Lcom/smushytaco/argonlane/password/PasswordProfile;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/springframework/security/authentication/AuthenticationProvider;
+	public static final fun asPasswordEncoder (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+	public static synthetic fun asPasswordEncoder$default (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;ILjava/lang/Object;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+	public static final fun asPasswordVerifier (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;
+	public static final fun asPasswordVerifier (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;
+	public static final fun getPasswordEncoding (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;)Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+	public static final fun getPasswordEncoding (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;)Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+	public static final fun getVerifier (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;
+	public static final fun registerRoute (Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;Ljava/lang/String;Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+	public static final fun registerRoute (Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;Ljava/lang/String;Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+	public static final fun registerRoute (Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;Ljava/lang/String;Lorg/springframework/security/crypto/password/PasswordEncoder;II)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+	public static final fun withSpringArgon2Aliases (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordMigrator;
+	public static synthetic fun withSpringArgon2Aliases$default (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordMigrator;
+}
+
+public final class com/smushytaco/argonlane/kotlin/VerificationConfigKt {
+	public static final fun getRehashPolicyOrNull (Lcom/smushytaco/argonlane/config/VerificationPolicy;)Lcom/smushytaco/argonlane/migration/RehashPolicy;
+	public static final fun getVersionlessAsOrNull (Lcom/smushytaco/argonlane/config/VerificationPolicy;)Lcom/smushytaco/argonlane/config/Version;
+}
+
+public final class com/smushytaco/argonlane/kotlin/VerificationKt {
+	public static final fun getAssessmentOrNull (Lcom/smushytaco/argonlane/password/AssessedVerification;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+	public static final fun getReplacementOrNull (Lcom/smushytaco/argonlane/password/PasswordWriteResult;)Ljava/lang/String;
+	public static final fun getReplacementOrNull (Lcom/smushytaco/argonlane/password/UpgradeResult;)Lcom/smushytaco/argonlane/password/PasswordHash;
+	public static final fun getRequiresRehash (Lcom/smushytaco/argonlane/password/AssessedVerification;)Z
+	public static final fun getViolation (Lcom/smushytaco/argonlane/exception/PasswordPolicyException;)Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+	public static final fun getViolationOrNull (Lcom/smushytaco/argonlane/password/VerificationOutcome;)Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+	public static final fun isMatch (Lcom/smushytaco/argonlane/password/VerificationOutcome;)Z
+	public static final fun isUnmappable (Lcom/smushytaco/argonlane/password/VerificationOutcome;)Z
+	public static final fun isWritten (Lcom/smushytaco/argonlane/password/PasswordWriteResult;)Z
+}
+
+public final class com/smushytaco/argonlane/kotlin/VerificationPolicyConfig {
+	public final fun getAcceptUnpeppered ()Z
+	public final fun getAllowedAlgorithms ()Ljava/util/Set;
+	public final fun getAllowedVersions ()Ljava/util/Set;
+	public final fun getMaxEncodedLength ()I
+	public final fun getMaxIterations ()J
+	public final fun getMaxMemory ()Lcom/smushytaco/argonlane/memory/MemorySize;
+	public final fun getMaxParallelism ()I
+	public final fun getMaxPasswordSize ()Lcom/smushytaco/argonlane/memory/MemorySize;
+	public final fun getMaxSaltLength ()I
+	public final fun getMaxTagLength ()I
+	public final fun getRehashPolicy ()Lcom/smushytaco/argonlane/migration/RehashPolicy;
+	public final fun getVersionlessAs ()Lcom/smushytaco/argonlane/config/Version;
+	public final fun setAcceptUnpeppered (Z)V
+	public final fun setAllowedAlgorithms (Ljava/util/Set;)V
+	public final fun setAllowedVersions (Ljava/util/Set;)V
+	public final fun setMaxEncodedLength (I)V
+	public final fun setMaxIterations (J)V
+	public final fun setMaxMemory (Lcom/smushytaco/argonlane/memory/MemorySize;)V
+	public final fun setMaxParallelism (I)V
+	public final fun setMaxPasswordSize (Lcom/smushytaco/argonlane/memory/MemorySize;)V
+	public final fun setMaxSaltLength (I)V
+	public final fun setMaxTagLength (I)V
+	public final fun setRehashPolicy (Lcom/smushytaco/argonlane/migration/RehashPolicy;)V
+	public final fun setVersionlessAs (Lcom/smushytaco/argonlane/config/Version;)V
+}
+

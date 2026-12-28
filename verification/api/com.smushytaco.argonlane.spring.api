@@ -1,0 +1,216 @@
+module com.smushytaco.argonlane.spring
+exports com.smushytaco.argonlane.spring
+exports com.smushytaco.argonlane.spring.exception
+requires [TRANSITIVE] com.smushytaco.argonlane
+requires [MANDATED] java.base
+requires [] org.apache.commons.logging
+requires [STATIC] org.jspecify
+requires [TRANSITIVE] spring.security.core
+requires [TRANSITIVE] spring.security.crypto
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder.encode(Ljava/lang/CharSequence;)Ljava/lang/String; METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder.encode(Ljava/lang/CharSequence;)Ljava/lang/String; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder.matches(Ljava/lang/CharSequence;Ljava/lang/String;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder.matches(Ljava/lang/CharSequence;Ljava/lang/String;)Z METHOD_FORMAL_PARAMETER:1 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder.upgradeEncoding(Ljava/lang/String;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordMigrator.verifyAndMigrate(Ljava/lang/CharSequence;Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult; METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordMigrator.verifyAndMigrate(Ljava/lang/CharSequence;Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult; METHOD_FORMAL_PARAMETER:1 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier.matches(Ljava/lang/CharSequence;Ljava/lang/String;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier.matches(Ljava/lang/CharSequence;Ljava/lang/String;)Z METHOD_FORMAL_PARAMETER:1 @Nullable
+nullness com.smushytaco.argonlane.spring.exception.package-info @NullMarked
+nullness com.smushytaco.argonlane.spring.package-info @NullMarked
+nullness module-info @NullMarked
+public final class com.smushytaco.argonlane.spring.ArgonLaneEncoders {
+  public static com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder delegating(com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder);
+    descriptor: (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+}
+public final class com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder {
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder migrationPolicy(com.smushytaco.argonlane.migration.MigrationPolicy);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationPolicy;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder upgradeLegacyIds(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder writeId(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder springArgon2Aliases();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder springArgon2Aliases(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder acceptBareArgon2();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder acceptBareArgon2(com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier);
+    descriptor: (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder acceptBareArgon2(com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier, com.smushytaco.argonlane.migration.MigrationPolicy);
+    descriptor: (Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;Lcom/smushytaco/argonlane/migration/MigrationPolicy;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder register(java.lang.String, org.springframework.security.crypto.password.PasswordEncoder);
+    descriptor: (Ljava/lang/String;Lorg/springframework/security/crypto/password/PasswordEncoder;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder register(java.lang.String, org.springframework.security.crypto.password.PasswordEncoder, int, int);
+    descriptor: (Ljava/lang/String;Lorg/springframework/security/crypto/password/PasswordEncoder;II)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder register(java.lang.String, com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder register(java.lang.String, com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder, com.smushytaco.argonlane.migration.MigrationPolicy);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;Lcom/smushytaco/argonlane/migration/MigrationPolicy;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder register(java.lang.String, com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier, com.smushytaco.argonlane.migration.MigrationPolicy);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;Lcom/smushytaco/argonlane/migration/MigrationPolicy;)Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordMigrator build();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordMigrator;
+}
+public final class com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder implements org.springframework.security.crypto.password.PasswordEncoder {
+  public java.nio.charset.Charset charset();
+    descriptor: ()Ljava/nio/charset/Charset;
+
+  public com.smushytaco.argonlane.password.PasswordEncoding$Text encoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder defaults();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder of(com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder of(com.smushytaco.argonlane.Argon2, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder springSecurity52();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder springSecurity58();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+
+  public java.lang.String encode(java.lang.CharSequence);
+    descriptor: (Ljava/lang/CharSequence;)Ljava/lang/String;
+
+  public boolean matches(java.lang.CharSequence, java.lang.String);
+    descriptor: (Ljava/lang/CharSequence;Ljava/lang/String;)Z
+
+  public boolean upgradeEncoding(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier verifier();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+}
+public final class com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder {
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder charset(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder profile(com.smushytaco.argonlane.password.PasswordProfile);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordProfile;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder clearKeyId();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder clearAssociatedData();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder secret(com.smushytaco.argonlane.Secret);
+    descriptor: (Lcom/smushytaco/argonlane/Secret;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder withoutSecret();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder algorithm(com.smushytaco.argonlane.config.Algorithm);
+    descriptor: (Lcom/smushytaco/argonlane/config/Algorithm;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder version(com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder iterations(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder parallelism(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder outputLength(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder keyId(com.smushytaco.argonlane.config.KeyId);
+    descriptor: (Lcom/smushytaco/argonlane/config/KeyId;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder associatedData(com.smushytaco.argonlane.config.AssociatedData);
+    descriptor: (Lcom/smushytaco/argonlane/config/AssociatedData;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder memory(com.smushytaco.argonlane.memory.MemorySize);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder saltLength(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder secureRandom(java.security.SecureRandom);
+    descriptor: (Ljava/security/SecureRandom;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder runtime(com.smushytaco.argonlane.Argon2Runtime);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder verificationPolicy(com.smushytaco.argonlane.config.VerificationPolicy);
+    descriptor: (Lcom/smushytaco/argonlane/config/VerificationPolicy;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder parameters(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder keyring(com.smushytaco.argonlane.password.PepperKeyring);
+    descriptor: (Lcom/smushytaco/argonlane/password/PepperKeyring;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder$Builder variableOutputLength();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder$Builder;
+
+  public com.smushytaco.argonlane.spring.ArgonLanePasswordEncoder build();
+    descriptor: ()Lcom/smushytaco/argonlane/spring/ArgonLanePasswordEncoder;
+}
+public interface com.smushytaco.argonlane.spring.ArgonLanePasswordMigrator extends org.springframework.security.crypto.password.PasswordEncoder {
+  public default org.springframework.security.authentication.AuthenticationProvider authenticationProvider(org.springframework.security.core.userdetails.UserDetailsService, com.smushytaco.argonlane.spring.PasswordUpdateService, com.smushytaco.argonlane.password.PasswordProfile);
+    descriptor: (Lorg/springframework/security/core/userdetails/UserDetailsService;Lcom/smushytaco/argonlane/spring/PasswordUpdateService;Lcom/smushytaco/argonlane/password/PasswordProfile;)Lorg/springframework/security/authentication/AuthenticationProvider;
+
+  public abstract org.springframework.security.authentication.AuthenticationProvider authenticationProvider(org.springframework.security.core.userdetails.UserDetailsService, com.smushytaco.argonlane.spring.PasswordUpdateService, com.smushytaco.argonlane.password.PasswordProfile, com.smushytaco.argonlane.spring.MigrationListener);
+    descriptor: (Lorg/springframework/security/core/userdetails/UserDetailsService;Lcom/smushytaco/argonlane/spring/PasswordUpdateService;Lcom/smushytaco/argonlane/password/PasswordProfile;Lcom/smushytaco/argonlane/spring/MigrationListener;)Lorg/springframework/security/authentication/AuthenticationProvider;
+
+  public abstract com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(java.lang.CharSequence, java.lang.String);
+    descriptor: (Ljava/lang/CharSequence;Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+}
+public final class com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier {
+  public java.nio.charset.Charset charset();
+    descriptor: ()Ljava/nio/charset/Charset;
+
+  public com.smushytaco.argonlane.password.PasswordEncoding$Text encoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier of(com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;
+
+  public static com.smushytaco.argonlane.spring.ArgonLanePasswordVerifier of(com.smushytaco.argonlane.Argon2, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/spring/ArgonLanePasswordVerifier;
+
+  public boolean matches(java.lang.CharSequence, java.lang.String);
+    descriptor: (Ljava/lang/CharSequence;Ljava/lang/String;)Z
+
+  public org.springframework.security.authentication.AuthenticationProvider authenticationProvider(org.springframework.security.core.userdetails.UserDetailsService);
+    descriptor: (Lorg/springframework/security/core/userdetails/UserDetailsService;)Lorg/springframework/security/authentication/AuthenticationProvider;
+
+  public org.springframework.security.authentication.AuthenticationProvider authenticationProvider(org.springframework.security.core.userdetails.UserDetailsService, com.smushytaco.argonlane.password.PasswordProfile);
+    descriptor: (Lorg/springframework/security/core/userdetails/UserDetailsService;Lcom/smushytaco/argonlane/password/PasswordProfile;)Lorg/springframework/security/authentication/AuthenticationProvider;
+}
+public interface com.smushytaco.argonlane.spring.MigrationListener {
+  public abstract void onMigration(com.smushytaco.argonlane.migration.MigrationReport);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationReport;)V
+}
+public interface com.smushytaco.argonlane.spring.PasswordUpdateService {
+  public abstract boolean replaceIfUnchanged(org.springframework.security.core.userdetails.UserDetails, java.lang.String, java.lang.String);
+    descriptor: (Lorg/springframework/security/core/userdetails/UserDetails;Ljava/lang/String;Ljava/lang/String;)Z
+}
+public final class com.smushytaco.argonlane.spring.exception.StaleCredentialException extends org.springframework.security.authentication.AccountStatusException {
+  public com.smushytaco.argonlane.spring.exception.StaleCredentialException();
+    descriptor: ()V
+}

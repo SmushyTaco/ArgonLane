@@ -1,0 +1,77 @@
+module com.smushytaco.argonlane.jca
+exports com.smushytaco.argonlane.jca
+requires [TRANSITIVE] com.smushytaco.argonlane
+requires [MANDATED] java.base
+requires [STATIC] org.jspecify
+provides java.security.Provider with [com.smushytaco.argonlane.jca.ArgonLaneProvider]
+nullness com.smushytaco.argonlane.jca.package-info @NullMarked
+nullness module-info @NullMarked
+public final class com.smushytaco.argonlane.jca.Argon2KeySpec implements java.security.spec.KeySpec,java.security.spec.AlgorithmParameterSpec,java.lang.AutoCloseable,javax.security.auth.Destroyable {
+  public static com.smushytaco.argonlane.jca.Argon2KeySpec of(char[], byte[], com.smushytaco.argonlane.config.Argon2Parameters, int);
+    descriptor: ([C[BLcom/smushytaco/argonlane/config/Argon2Parameters;I)Lcom/smushytaco/argonlane/jca/Argon2KeySpec;
+
+  public static com.smushytaco.argonlane.jca.Argon2KeySpec of(char[], java.nio.charset.Charset, byte[], com.smushytaco.argonlane.config.Argon2Parameters, int);
+    descriptor: ([CLjava/nio/charset/Charset;[BLcom/smushytaco/argonlane/config/Argon2Parameters;I)Lcom/smushytaco/argonlane/jca/Argon2KeySpec;
+
+  public static com.smushytaco.argonlane.jca.Argon2KeySpec of(byte[], byte[], com.smushytaco.argonlane.config.Argon2Parameters, int);
+    descriptor: ([B[BLcom/smushytaco/argonlane/config/Argon2Parameters;I)Lcom/smushytaco/argonlane/jca/Argon2KeySpec;
+
+  public com.smushytaco.argonlane.config.Algorithm algorithm();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters parameters();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public int length();
+    descriptor: ()I
+
+  public synchronized boolean isClosed();
+    descriptor: ()Z
+
+  public void destroy();
+    descriptor: ()V
+
+  public boolean isDestroyed();
+    descriptor: ()Z
+
+  public synchronized void close();
+    descriptor: ()V
+
+  public static com.smushytaco.argonlane.jca.Argon2KeySpec$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+}
+public final class com.smushytaco.argonlane.jca.Argon2KeySpec$Builder {
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder defaultLength();
+    descriptor: ()Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder parameters(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder runtime(com.smushytaco.argonlane.Argon2Runtime);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder length(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder withoutSecret();
+    descriptor: ()Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder salt(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec$Builder secret(com.smushytaco.argonlane.Secret);
+    descriptor: (Lcom/smushytaco/argonlane/Secret;)Lcom/smushytaco/argonlane/jca/Argon2KeySpec$Builder;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec build(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/jca/Argon2KeySpec;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec build(char[]);
+    descriptor: ([C)Lcom/smushytaco/argonlane/jca/Argon2KeySpec;
+
+  public com.smushytaco.argonlane.jca.Argon2KeySpec build(char[], java.nio.charset.Charset);
+    descriptor: ([CLjava/nio/charset/Charset;)Lcom/smushytaco/argonlane/jca/Argon2KeySpec;
+}
+public final class com.smushytaco.argonlane.jca.ArgonLaneProvider extends java.security.Provider {
+  public com.smushytaco.argonlane.jca.ArgonLaneProvider();
+    descriptor: ()V
+}

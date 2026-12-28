@@ -1,0 +1,67 @@
+{
+  "hints": [
+    {
+      "name": "argonlane.password-encoder.mode",
+      "values": [{ "value": "none" }, { "value": "direct" }, { "value": "delegating" }, { "value": "verifier-only" }]
+    },
+    {
+      "name": "argonlane.password-encoder.algorithm",
+      "values": [{ "value": "argon2d" }, { "value": "argon2i" }, { "value": "argon2id" }]
+    },
+    {
+      "name": "argonlane.verification.allowed-algorithms",
+      "values": [{ "value": "argon2d" }, { "value": "argon2i" }, { "value": "argon2id" }]
+    },
+    {
+      "name": "argonlane.runtime.workspace-memory-lock",
+      "values": [{ "value": "off" }, { "value": "best-effort" }, { "value": "required" }]
+    },
+    {
+      "name": "argonlane.runtime.temporary-memory-lock",
+      "values": [{ "value": "off" }, { "value": "best-effort" }, { "value": "required" }]
+    },
+    {
+      "name": "argonlane.runtime.pepper-memory-lock",
+      "values": [{ "value": "off" }, { "value": "best-effort" }, { "value": "required" }]
+    },
+    {
+      "name": "argonlane.runtime.derived-key-memory-lock",
+      "values": [{ "value": "off" }, { "value": "best-effort" }, { "value": "required" }]
+    },
+    {
+      "name": "argonlane.password-encoder.version",
+      "values": [{ "value": "V10" }, { "value": "V13" }]
+    },
+    {
+      "name": "argonlane.verification.allowed-versions",
+      "values": [{ "value": "V10" }, { "value": "V13" }]
+    },
+    {
+      "name": "argonlane.verification.versionless-as",
+      "values": [{ "value": "V10" }, { "value": "V13" }]
+    },
+    {
+      "name": "argonlane.runtime.worker-threads",
+      "values": [{ "value": "automatic" }],
+      "providers": [{ "name": "any" }]
+    },
+    {
+      "name": "argonlane.runtime.worker-scheduling",
+      "values": [{ "value": "automatic" }, { "value": "shared" }, { "value": "isolated" }]
+    },
+    {
+      "name": "argonlane.runtime.max-concurrent-operations",
+      "values": [{ "value": "automatic" }],
+      "providers": [{ "name": "any" }]
+    },
+    {
+      "name": "argonlane.runtime.workspace-pooling",
+      "values": [{ "value": "automatic" }, { "value": "true" }, { "value": "false" }]
+    },
+    {
+      "name": "argonlane.runtime.max-cached-workspaces",
+      "values": [{ "value": "automatic" }],
+      "providers": [{ "name": "any" }]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[package]
+name = "argonlane"
+version = "1.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Check this on https://crates.io/crates/argon2
+argon2 = { version = "=0.6.0", default-features = false, features = ["parallel", "zeroize"] }
+# Check this on https://crates.io/crates/ctutils
+ctutils = "0.4"
+# Check this on https://crates.io/crates/rayon
+rayon = "1.12"
+# Check this on https://crates.io/crates/zeroize
+zeroize = "1.9"
+
+[target.'cfg(unix)'.dependencies]
+# Check this on https://crates.io/crates/libc
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+
+
+# Exercise upstream PHC and KDF trait behavior against the production bridge.
+[dev-dependencies]
+argon2 = { version = "=0.6.0", default-features = false, features = ["alloc", "password-hash", "kdf"] }

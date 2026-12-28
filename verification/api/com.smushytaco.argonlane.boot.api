@@ -1,0 +1,288 @@
+module com.smushytaco.argonlane.boot
+opens com.smushytaco.argonlane.boot to spring.beans,spring.boot,spring.context,spring.core
+exports com.smushytaco.argonlane.boot
+requires [TRANSITIVE] com.smushytaco.argonlane.spring
+requires [MANDATED] java.base
+requires [STATIC] micrometer.core
+requires [STATIC] org.jspecify
+requires [] spring.beans
+requires [TRANSITIVE] spring.boot
+requires [] spring.boot.autoconfigure
+requires [] spring.context
+requires [] spring.core
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component derivedKeyMemoryBudget FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component maxCachedWorkspaces FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component maxConcurrentOperations FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component pepperMemoryBudget FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component sensitiveMemoryBudget FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component temporaryMemoryBudget FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component workerScheduling FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component workerThreads FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings component workspacePooling FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:1 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:15 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:16 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:17 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:18 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:3 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:7 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.<init>(Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V METHOD_FORMAL_PARAMETER:8 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.derivedKeyMemoryBudget()Lcom/smushytaco/argonlane/memory/MemoryBudget; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.maxCachedWorkspaces()Ljava/lang/Integer; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.maxConcurrentOperations()Ljava/lang/Integer; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.pepperMemoryBudget()Lcom/smushytaco/argonlane/memory/MemoryBudget; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.sensitiveMemoryBudget()Lcom/smushytaco/argonlane/memory/MemoryBudget; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.temporaryMemoryBudget()Lcom/smushytaco/argonlane/memory/MemoryBudget; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.workerScheduling()Lcom/smushytaco/argonlane/config/WorkerScheduling; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.workerThreads()Ljava/lang/Integer; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings.workspacePooling()Ljava/lang/Boolean; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings component versionlessAs FIELD @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings.<init>(Ljava/util/Set;Ljava/util/Set;Lcom/smushytaco/argonlane/memory/MemorySize;JIIIILcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/config/Version;Z)V METHOD_FORMAL_PARAMETER:9 @Nullable
+nullness com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings.versionlessAs()Lcom/smushytaco/argonlane/config/Version; METHOD_RETURN @Nullable
+nullness com.smushytaco.argonlane.boot.package-info @NullMarked
+nullness module-info @NullMarked
+public class com.smushytaco.argonlane.boot.ArgonLaneAutoConfiguration {
+  public com.smushytaco.argonlane.boot.ArgonLaneAutoConfiguration();
+    descriptor: ()V
+}
+public interface com.smushytaco.argonlane.boot.ArgonLaneEncoderCustomizer {
+  public abstract void customize(com.smushytaco.argonlane.spring.ArgonLaneEncoders$Builder);
+    descriptor: (Lcom/smushytaco/argonlane/spring/ArgonLaneEncoders$Builder;)V
+}
+public final class com.smushytaco.argonlane.boot.ArgonLaneProperties extends java.lang.Record {
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties(boolean, java.nio.charset.Charset, com.smushytaco.argonlane.boot.ArgonLaneProperties$PasswordEncoderSettings, com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings, com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings, com.smushytaco.argonlane.boot.ArgonLaneProperties$MetricsSettings);
+    descriptor: (ZLjava/nio/charset/Charset;Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$PasswordEncoderSettings;Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$RuntimeSettings;Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$VerificationSettings;Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$MetricsSettings;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public boolean enabled();
+    descriptor: ()Z
+
+  public java.nio.charset.Charset charset();
+    descriptor: ()Ljava/nio/charset/Charset;
+
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$PasswordEncoderSettings passwordEncoder();
+    descriptor: ()Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$PasswordEncoderSettings;
+
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings runtime();
+    descriptor: ()Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$RuntimeSettings;
+
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings verification();
+    descriptor: ()Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$VerificationSettings;
+
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$MetricsSettings metrics();
+    descriptor: ()Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$MetricsSettings;
+}
+public final class com.smushytaco.argonlane.boot.ArgonLaneProperties$MetricsSettings extends java.lang.Record {
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$MetricsSettings(boolean);
+    descriptor: (Z)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public boolean enabled();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode extends java.lang.Enum<com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode> {
+  public static final com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode NONE;
+    descriptor: Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+  public static final com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode DIRECT;
+    descriptor: Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+  public static final com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode DELEGATING;
+    descriptor: Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+  public static final com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode VERIFIER_ONLY;
+    descriptor: Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+  public static com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+
+  public static com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+}
+public final class com.smushytaco.argonlane.boot.ArgonLaneProperties$PasswordEncoderSettings extends java.lang.Record {
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$PasswordEncoderSettings(com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode, com.smushytaco.argonlane.config.Algorithm, com.smushytaco.argonlane.config.Version, com.smushytaco.argonlane.memory.MemorySize, long, int, int, int, java.lang.String, boolean, java.nio.charset.Charset, boolean, boolean);
+    descriptor: (Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;Lcom/smushytaco/argonlane/config/Algorithm;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/memory/MemorySize;JIIILjava/lang/String;ZLjava/nio/charset/Charset;ZZ)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$Mode mode();
+    descriptor: ()Lcom/smushytaco/argonlane/boot/ArgonLaneProperties$Mode;
+
+  public com.smushytaco.argonlane.config.Algorithm algorithm();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public com.smushytaco.argonlane.config.Version version();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Version;
+
+  public com.smushytaco.argonlane.memory.MemorySize memory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long iterations();
+    descriptor: ()J
+
+  public int parallelism();
+    descriptor: ()I
+
+  public int saltLength();
+    descriptor: ()I
+
+  public int outputLength();
+    descriptor: ()I
+
+  public java.lang.String writeId();
+    descriptor: ()Ljava/lang/String;
+
+  public boolean springArgon2Aliases();
+    descriptor: ()Z
+
+  public java.nio.charset.Charset springArgon2Charset();
+    descriptor: ()Ljava/nio/charset/Charset;
+
+  public boolean acceptBareArgon2();
+    descriptor: ()Z
+
+  public boolean upgradeLegacyIds();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings extends java.lang.Record {
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$RuntimeSettings(java.lang.Integer, com.smushytaco.argonlane.config.WorkerScheduling, boolean, java.lang.Integer, com.smushytaco.argonlane.memory.MemoryBudgetSetting, int, java.time.Duration, java.lang.Boolean, java.lang.Integer, com.smushytaco.argonlane.memory.MemoryBudgetSetting, java.time.Duration, com.smushytaco.argonlane.memory.MemoryLock, com.smushytaco.argonlane.memory.MemoryLock, com.smushytaco.argonlane.memory.MemoryLock, com.smushytaco.argonlane.memory.MemoryLock, com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MemoryLockAllowance, boolean);
+    descriptor: (Ljava/lang/Integer;Lcom/smushytaco/argonlane/config/WorkerScheduling;ZLjava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;ILjava/time/Duration;Ljava/lang/Boolean;Ljava/lang/Integer;Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;Ljava/time/Duration;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryLock;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;Z)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.lang.Integer workerThreads();
+    descriptor: ()Ljava/lang/Integer;
+
+  public com.smushytaco.argonlane.config.WorkerScheduling workerScheduling();
+    descriptor: ()Lcom/smushytaco/argonlane/config/WorkerScheduling;
+
+  public boolean sustainedLoad();
+    descriptor: ()Z
+
+  public java.lang.Integer maxConcurrentOperations();
+    descriptor: ()Ljava/lang/Integer;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting workspaceMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public int maxQueuedOperations();
+    descriptor: ()I
+
+  public java.time.Duration admissionTimeout();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.lang.Boolean workspacePooling();
+    descriptor: ()Ljava/lang/Boolean;
+
+  public java.lang.Integer maxCachedWorkspaces();
+    descriptor: ()Ljava/lang/Integer;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting maxCachedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public java.time.Duration workspaceIdleTimeout();
+    descriptor: ()Ljava/time/Duration;
+
+  public com.smushytaco.argonlane.memory.MemoryLock workspaceMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public com.smushytaco.argonlane.memory.MemoryLock temporaryMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public com.smushytaco.argonlane.memory.MemoryLock pepperMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public com.smushytaco.argonlane.memory.MemoryLock derivedKeyMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget sensitiveMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget temporaryMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget pepperMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget derivedKeyMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryLockAllowance memoryLockAllowance();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+
+  public boolean adjustMemoryLockLimits();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings extends java.lang.Record {
+  public com.smushytaco.argonlane.boot.ArgonLaneProperties$VerificationSettings(java.util.Set<com.smushytaco.argonlane.config.Algorithm>, java.util.Set<com.smushytaco.argonlane.config.Version>, com.smushytaco.argonlane.memory.MemorySize, long, int, int, int, int, com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.config.Version, boolean);
+    descriptor: (Ljava/util/Set;Ljava/util/Set;Lcom/smushytaco/argonlane/memory/MemorySize;JIIIILcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/config/Version;Z)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.util.Set<com.smushytaco.argonlane.config.Algorithm> allowedAlgorithms();
+    descriptor: ()Ljava/util/Set;
+
+  public java.util.Set<com.smushytaco.argonlane.config.Version> allowedVersions();
+    descriptor: ()Ljava/util/Set;
+
+  public com.smushytaco.argonlane.memory.MemorySize maxMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long maxIterations();
+    descriptor: ()J
+
+  public int maxParallelism();
+    descriptor: ()I
+
+  public int maxEncodedLength();
+    descriptor: ()I
+
+  public int maxSaltLength();
+    descriptor: ()I
+
+  public int maxTagLength();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.memory.MemorySize maxPasswordSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.config.Version versionlessAs();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Version;
+
+  public boolean acceptUnpeppered();
+    descriptor: ()Z
+}

@@ -1,0 +1,113 @@
+{
+  "resources": [
+    {
+      "glob": "META-INF/argonlane/**"
+    }
+  ],
+  "foreign": {
+    "downcalls": [
+      {
+        "returnType": "int",
+        "parameterTypes": ["void*", "jlong"]
+      },
+      {
+        "returnType": "jlong",
+        "parameterTypes": ["jlong"]
+      },
+      {
+        "returnType": "int",
+        "parameterTypes": ["jlong", "jlong"]
+      },
+      {
+        "returnType": "jlong",
+        "parameterTypes": []
+      },
+      {
+        "returnType": "void*",
+        "parameterTypes": [
+          "int"
+        ]
+      },
+      {
+        "returnType": "int",
+        "parameterTypes": [
+          "void*"
+        ]
+      },
+      {
+        "returnType": "int",
+        "parameterTypes": [
+          "void*",
+          "jlong",
+          "int"
+        ]
+      },
+      {
+        "returnType": "int",
+        "parameterTypes": [
+          "void*",
+          "int",
+          "int",
+          "int",
+          "int",
+          "int",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong"
+        ]
+      },
+      {
+        "returnType": "int",
+        "parameterTypes": [
+          "void*",
+          "int",
+          "int",
+          "int",
+          "int",
+          "int",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong",
+          "void*",
+          "jlong"
+        ]
+      },
+      {
+        "returnType": "int",
+        "parameterTypes": [
+          "void*",
+          "int",
+          "int",
+          "int",
+          "int",
+          "int",
+          "void*",
+          "jlong",
+          "jlong",
+          "jlong",
+          "jlong",
+          "void*",
+          "jlong"
+        ]
+      }
+    ]
+  }
+}

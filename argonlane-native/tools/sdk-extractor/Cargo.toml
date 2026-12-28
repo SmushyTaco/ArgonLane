@@ -1,0 +1,15 @@
+# Build tooling only. No dependency or feature unification with the FFM bridge.
+[workspace]
+
+[package]
+name = "argonlane-sdk-extractor"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# Check this on https://crates.io/crates/dpp
+dpp = { version = "=0.9.0", default-features = false }
+# Check this on https://crates.io/crates/tempfile
+tempfile = "3"

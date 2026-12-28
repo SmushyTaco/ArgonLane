@@ -1,0 +1,84 @@
+[versions]
+##########################################################################
+# Plugins
+# Check this on https://kotlinlang.org/docs/releases.html
+kotlin = "2.5.0"
+# Check this on https://github.com/Kotlin/dokka/releases/latest/
+dokka = "2.3.1"
+# Check this on https://plugins.gradle.org/plugin/dev.yumi.gradle.licenser/
+yumiGradleLicenser = "4.0.0"
+##########################################################################
+# Java Configuration
+# JDK version for compiling and running the library.
+java = "25"
+# JDK version for the Gradle daemon. Run ./gradlew updateDaemonJvm after changing it.
+gradleJava = "25"
+##########################################################################
+# Native toolchain
+# Check this on https://releases.rs/ (CI follows stable patches)
+#noinspection UnusedVersionCatalogEntry
+rust = "stable"
+##########################################################################
+# Dependencies
+# Check this on https://github.com/spring-projects/spring-boot/releases/
+springBoot = "4.2.1"
+# Check this on https://central.sonatype.com/artifact/org.jspecify/jspecify/
+jspecify = "1.0.1"
+# Check this on https://central.sonatype.com/artifact/org.junit/junit-bom/
+junit = "6.1.3"
+# Check this on https://central.sonatype.com/artifact/org.awaitility/awaitility/
+awaitility = "4.4.1"
+# Check this on https://central.sonatype.com/artifact/org.hamcrest/hamcrest/
+hamcrest = "3.0"
+# Check this on https://central.sonatype.com/artifact/org.openjdk.jmh/jmh-core/
+jmh = "1.37"
+# Check this on https://github.com/Kotlin/kotlinx.serialization/releases/
+serialization = "1.13.0"
+# Check this on https://central.sonatype.com/artifact/org.apache.commons/commons-math3/
+commonsMath = "3.6.1"
+# Check this on https://central.sonatype.com/artifact/org.bouncycastle/bcprov-lts8on/
+bc = "2.73.14"
+# Check this on https://central.sonatype.com/artifact/org.bouncycastle/bcprov-jdk18on/
+bcRegular = "1.87"
+# Check this on https://central.sonatype.com/artifact/de.mkammerer/argon2-jvm/
+argonJvm = "2.12"
+##########################################################################
+[libraries]
+boot-bom = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "springBoot" }
+security-crypto = { group = "org.springframework.security", name = "spring-security-crypto" }
+security-core = { group = "org.springframework.security", name = "spring-security-core" }
+# Managed by the Spring Boot BOM.
+commons-logging = { group = "commons-logging", name = "commons-logging" }
+boot-auto = { group = "org.springframework.boot", name = "spring-boot-autoconfigure" }
+spring-mvc = { group = "org.springframework", name = "spring-webmvc" }
+spring-reactive = { group = "org.springframework", name = "spring-webflux" }
+spring-test = { group = "org.springframework", name = "spring-test" }
+servlet = { group = "jakarta.servlet", name = "jakarta.servlet-api" }
+snakeyaml = { group = "org.yaml", name = "snakeyaml" }
+boot-test = { group = "org.springframework.boot", name = "spring-boot-test" }
+boot-processor = { group = "org.springframework.boot", name = "spring-boot-configuration-processor" }
+micrometer = { group = "io.micrometer", name = "micrometer-core" }
+assertj = { group = "org.assertj", name = "assertj-core" }
+#noinspection UnusedVersionCatalogEntry
+dokkaJavaPlugin = { group = "org.jetbrains.dokka", name = "kotlin-as-java-plugin", version.ref = "dokka" }
+jspecify = { group = "org.jspecify", name = "jspecify", version.ref = "jspecify" }
+junit-bom = { group = "org.junit", name = "junit-bom", version.ref = "junit" }
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter" }
+junit-console = { group = "org.junit.platform", name = "junit-platform-console", version.ref = "junit" }
+junit-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
+awaitility = { group = "org.awaitility", name = "awaitility", version.ref = "awaitility" }
+hamcrest = { group = "org.hamcrest", name = "hamcrest", version.ref = "hamcrest" }
+commonsMath = { group = "org.apache.commons", name = "commons-math3", version.ref = "commonsMath" }
+serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+jmh = { group = "org.openjdk.jmh", name = "jmh-core", version.ref = "jmh" }
+jmh-processor = { group = "org.openjdk.jmh", name = "jmh-generator-annprocess", version.ref = "jmh" }
+bcRegular = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bcRegular" }
+argonJvm = { group = "de.mkammerer", name = "argon2-jvm", version.ref = "argonJvm" }
+bc = { group = "org.bouncycastle", name = "bcprov-lts8on", version.ref = "bc" }
+
+[plugins]
+springBoot = { id = "org.springframework.boot", version.ref = "springBoot" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+yumiGradleLicenser = { id = "dev.yumi.gradle.licenser", version.ref = "yumiGradleLicenser" }
+dotenv = { id = "com.smushytaco.dotenv" }

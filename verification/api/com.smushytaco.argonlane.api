@@ -1,0 +1,3407 @@
+module com.smushytaco.argonlane
+exports com.smushytaco.argonlane
+exports com.smushytaco.argonlane.config
+exports com.smushytaco.argonlane.exception
+exports com.smushytaco.argonlane.internal.defaults to com.smushytaco.argonlane.kotlin
+exports com.smushytaco.argonlane.internal.migration.bridge to com.smushytaco.argonlane.spring
+exports com.smushytaco.argonlane.listener
+exports com.smushytaco.argonlane.lowlevel
+exports com.smushytaco.argonlane.memory
+exports com.smushytaco.argonlane.migration
+exports com.smushytaco.argonlane.password
+exports com.smushytaco.argonlane.platform
+exports com.smushytaco.argonlane.report
+requires [MANDATED] java.base
+requires [STATIC] jdk.jfr
+requires [STATIC] org.jspecify
+nullness com.smushytaco.argonlane.config.PhcMetadata.equals(Ljava/lang/Object;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.config.package-info @NullMarked
+nullness com.smushytaco.argonlane.exception.package-info @NullMarked
+nullness com.smushytaco.argonlane.listener.package-info @NullMarked
+nullness com.smushytaco.argonlane.lowlevel.package-info @NullMarked
+nullness com.smushytaco.argonlane.memory.MemorySize.equals(Ljava/lang/Object;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.memory.package-info @NullMarked
+nullness com.smushytaco.argonlane.migration.RehashContext.equals(Ljava/lang/Object;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.migration.package-info @NullMarked
+nullness com.smushytaco.argonlane.package-info @NullMarked
+nullness com.smushytaco.argonlane.password.PasswordHash.equals(Ljava/lang/Object;)Z METHOD_FORMAL_PARAMETER:0 @Nullable
+nullness com.smushytaco.argonlane.password.package-info @NullMarked
+nullness com.smushytaco.argonlane.platform.package-info @NullMarked
+nullness com.smushytaco.argonlane.report.package-info @NullMarked
+nullness module-info @NullMarked
+permits com.smushytaco.argonlane.config.PhcMetadata com.smushytaco.argonlane.config.AssociatedData
+permits com.smushytaco.argonlane.config.PhcMetadata com.smushytaco.argonlane.config.KeyId
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.AdmissionTimeoutException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.MemoryAllocationException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.MemoryLockException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.NativeAccessException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.NativeExecutionException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.NativeLibraryException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.PepperProviderException
+permits com.smushytaco.argonlane.exception.Argon2Exception com.smushytaco.argonlane.exception.ResourceLimitException
+permits com.smushytaco.argonlane.exception.NativeLibraryException com.smushytaco.argonlane.exception.NativeLibraryIntegrityException
+permits com.smushytaco.argonlane.exception.NativeLibraryException com.smushytaco.argonlane.exception.NativeLibraryVersionException
+permits com.smushytaco.argonlane.memory.MemoryAmount com.smushytaco.argonlane.memory.MemorySize
+permits com.smushytaco.argonlane.memory.MemoryAmount com.smushytaco.argonlane.memory.MutableMemorySize
+permits com.smushytaco.argonlane.memory.MemoryBudget com.smushytaco.argonlane.memory.MemoryBudget$Unlimited
+permits com.smushytaco.argonlane.memory.MemoryBudget com.smushytaco.argonlane.memory.MemorySize
+permits com.smushytaco.argonlane.memory.MemoryBudgetInput com.smushytaco.argonlane.memory.MemoryAmount
+permits com.smushytaco.argonlane.memory.MemoryBudgetInput com.smushytaco.argonlane.memory.MemoryBudget
+permits com.smushytaco.argonlane.memory.MemoryBudgetInput com.smushytaco.argonlane.memory.MutableMemoryBudget
+permits com.smushytaco.argonlane.memory.MemoryBudgetSetting com.smushytaco.argonlane.memory.MemoryBudget
+permits com.smushytaco.argonlane.memory.MemoryBudgetSetting com.smushytaco.argonlane.memory.MemoryLockAllowance
+permits com.smushytaco.argonlane.memory.MemoryBudgetSettingInput com.smushytaco.argonlane.memory.MemoryBudgetInput
+permits com.smushytaco.argonlane.memory.MemoryBudgetSettingInput com.smushytaco.argonlane.memory.MemoryBudgetSetting
+permits com.smushytaco.argonlane.memory.MemoryBudgetSettingInput com.smushytaco.argonlane.memory.MemoryLockAllowanceInput
+permits com.smushytaco.argonlane.memory.MemoryBudgetSettingInput com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting
+permits com.smushytaco.argonlane.memory.MemoryLockAllowance com.smushytaco.argonlane.memory.Automatic
+permits com.smushytaco.argonlane.memory.MemoryLockAllowance com.smushytaco.argonlane.memory.MemorySize
+permits com.smushytaco.argonlane.memory.MemoryLockAllowanceInput com.smushytaco.argonlane.memory.MemoryAmount
+permits com.smushytaco.argonlane.memory.MemoryLockAllowanceInput com.smushytaco.argonlane.memory.MemoryLockAllowance
+permits com.smushytaco.argonlane.memory.MemoryLockAllowanceInput com.smushytaco.argonlane.memory.MutableMemoryLockAllowance
+permits com.smushytaco.argonlane.memory.MutableMemoryBudget com.smushytaco.argonlane.memory.MemoryBudget$Unlimited
+permits com.smushytaco.argonlane.memory.MutableMemoryBudget com.smushytaco.argonlane.memory.MutableMemorySize
+permits com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting com.smushytaco.argonlane.memory.MutableMemoryBudget
+permits com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting com.smushytaco.argonlane.memory.MutableMemoryLockAllowance
+permits com.smushytaco.argonlane.memory.MutableMemoryLockAllowance com.smushytaco.argonlane.memory.Automatic
+permits com.smushytaco.argonlane.memory.MutableMemoryLockAllowance com.smushytaco.argonlane.memory.MutableMemorySize
+permits com.smushytaco.argonlane.migration.CostComparison com.smushytaco.argonlane.migration.CostOutcome
+permits com.smushytaco.argonlane.migration.CostComparison com.smushytaco.argonlane.migration.MigrationDecision
+permits com.smushytaco.argonlane.migration.CostComparison com.smushytaco.argonlane.migration.RehashAssessment
+permits com.smushytaco.argonlane.migration.CostComparison com.smushytaco.argonlane.migration.RehashContext
+permits com.smushytaco.argonlane.migration.CostOutcome com.smushytaco.argonlane.migration.MigrationOutcome
+permits com.smushytaco.argonlane.migration.CostOutcome com.smushytaco.argonlane.password.UpgradeResult
+permits com.smushytaco.argonlane.migration.MigrationDiagnostics com.smushytaco.argonlane.migration.MigrationDecision
+permits com.smushytaco.argonlane.migration.MigrationDiagnostics com.smushytaco.argonlane.migration.MigrationOutcome
+permits com.smushytaco.argonlane.migration.MigrationDiagnostics com.smushytaco.argonlane.password.PasswordWriteResult
+permits com.smushytaco.argonlane.migration.MigrationOutcome com.smushytaco.argonlane.migration.MigrationReport
+permits com.smushytaco.argonlane.migration.MigrationOutcome com.smushytaco.argonlane.migration.MigrationResult
+permits com.smushytaco.argonlane.migration.RehashEncoding com.smushytaco.argonlane.migration.RehashContext
+permits com.smushytaco.argonlane.migration.RehashEncoding com.smushytaco.argonlane.migration.RehashPlan
+permits com.smushytaco.argonlane.password.PasswordEncoding com.smushytaco.argonlane.password.PasswordEncoding$Binary
+permits com.smushytaco.argonlane.password.PasswordEncoding com.smushytaco.argonlane.password.PasswordEncoding$Text
+permits com.smushytaco.argonlane.password.VerificationOutcome com.smushytaco.argonlane.password.AssessedVerification
+permits com.smushytaco.argonlane.password.VerificationOutcome com.smushytaco.argonlane.password.UpgradeResult
+permits com.smushytaco.argonlane.password.VerificationOutcome com.smushytaco.argonlane.password.Verification
+permits com.smushytaco.argonlane.platform.MemoryLockLimits com.smushytaco.argonlane.platform.MemoryLockLimits$Unix
+permits com.smushytaco.argonlane.platform.MemoryLockLimits com.smushytaco.argonlane.platform.MemoryLockLimits$Windows
+permits com.smushytaco.argonlane.report.AdmissionReport com.smushytaco.argonlane.report.AdmissionFailureReport
+permits com.smushytaco.argonlane.report.AdmissionReport com.smushytaco.argonlane.report.OperationReport
+permits com.smushytaco.argonlane.report.AdmissionReport com.smushytaco.argonlane.report.RejectionReport
+public final class com.smushytaco.argonlane.Argon2 {
+  public static com.smushytaco.argonlane.Argon2 id();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2;
+
+  public static com.smushytaco.argonlane.Argon2 i();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2;
+
+  public static com.smushytaco.argonlane.Argon2 d();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2;
+
+  public static com.smushytaco.argonlane.Argon2 of(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/Argon2;
+
+  public static com.smushytaco.argonlane.Argon2$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder toBuilder();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2 withSecret(com.smushytaco.argonlane.Secret);
+    descriptor: (Lcom/smushytaco/argonlane/Secret;)Lcom/smushytaco/argonlane/Argon2;
+
+  public com.smushytaco.argonlane.Argon2 withKeyring(com.smushytaco.argonlane.password.PepperKeyring);
+    descriptor: (Lcom/smushytaco/argonlane/password/PepperKeyring;)Lcom/smushytaco/argonlane/Argon2;
+
+  public boolean usesPepper();
+    descriptor: ()Z
+
+  public boolean usesPepper(com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;)Z
+
+  public com.smushytaco.argonlane.config.Argon2Parameters parameters();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public int saltLength();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.Argon2Runtime runtime();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2Runtime;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy verificationPolicy();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy;
+
+  public com.smushytaco.argonlane.lowlevel.Argon2LowLevel lowLevel();
+    descriptor: ()Lcom/smushytaco/argonlane/lowlevel/Argon2LowLevel;
+
+  public byte[] generateSalt();
+    descriptor: ()[B
+
+  public byte[] generateSalt(int);
+    descriptor: (I)[B
+
+  public void validatePasswordHashing();
+    descriptor: ()V
+
+  public java.lang.String hash(byte[]);
+    descriptor: ([B)Ljava/lang/String;
+
+  public java.lang.String hash(char[]);
+    descriptor: ([C)Ljava/lang/String;
+
+  public java.lang.String hash(char[], java.nio.charset.Charset);
+    descriptor: ([CLjava/nio/charset/Charset;)Ljava/lang/String;
+
+  public java.lang.String hash(byte[], byte[]);
+    descriptor: ([B[B)Ljava/lang/String;
+
+  public java.lang.String hash(char[], byte[]);
+    descriptor: ([C[B)Ljava/lang/String;
+
+  public java.lang.String hash(char[], java.nio.charset.Charset, byte[]);
+    descriptor: ([CLjava/nio/charset/Charset;[B)Ljava/lang/String;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashParsed(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashParsed(char[]);
+    descriptor: ([C)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashParsed(char[], java.nio.charset.Charset);
+    descriptor: ([CLjava/nio/charset/Charset;)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashParsed(byte[], byte[]);
+    descriptor: ([B[B)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashParsed(char[], byte[]);
+    descriptor: ([C[B)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashParsed(char[], java.nio.charset.Charset, byte[]);
+    descriptor: ([CLjava/nio/charset/Charset;[B)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashCustom(byte[], byte[], com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: ([B[BLcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashCustom(char[], byte[], com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: ([C[BLcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashCustom(char[], java.nio.charset.Charset, byte[], com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: ([CLjava/nio/charset/Charset;[BLcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public boolean verify(byte[], java.lang.String);
+    descriptor: ([BLjava/lang/String;)Z
+
+  public boolean verify(char[], java.lang.String);
+    descriptor: ([CLjava/lang/String;)Z
+
+  public boolean verify(char[], java.nio.charset.Charset, java.lang.String);
+    descriptor: ([CLjava/nio/charset/Charset;Ljava/lang/String;)Z
+
+  public boolean verify(byte[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([BLcom/smushytaco/argonlane/password/PasswordHash;)Z
+
+  public boolean verify(char[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLcom/smushytaco/argonlane/password/PasswordHash;)Z
+
+  public boolean verify(char[], java.nio.charset.Charset, com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLjava/nio/charset/Charset;Lcom/smushytaco/argonlane/password/PasswordHash;)Z
+
+  public com.smushytaco.argonlane.password.Verification verifyDetailed(byte[], java.lang.String);
+    descriptor: ([BLjava/lang/String;)Lcom/smushytaco/argonlane/password/Verification;
+
+  public com.smushytaco.argonlane.password.Verification verifyDetailed(char[], java.lang.String);
+    descriptor: ([CLjava/lang/String;)Lcom/smushytaco/argonlane/password/Verification;
+
+  public com.smushytaco.argonlane.password.Verification verifyDetailed(char[], java.nio.charset.Charset, java.lang.String);
+    descriptor: ([CLjava/nio/charset/Charset;Ljava/lang/String;)Lcom/smushytaco/argonlane/password/Verification;
+
+  public com.smushytaco.argonlane.password.Verification verifyDetailed(byte[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([BLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/Verification;
+
+  public com.smushytaco.argonlane.password.Verification verifyDetailed(char[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/Verification;
+
+  public com.smushytaco.argonlane.password.Verification verifyDetailed(char[], java.nio.charset.Charset, com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLjava/nio/charset/Charset;Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/Verification;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(java.lang.String, com.smushytaco.argonlane.config.Version);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(java.lang.String, java.nio.charset.Charset);
+    descriptor: (Ljava/lang/String;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(com.smushytaco.argonlane.password.PasswordHash, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(java.lang.String, com.smushytaco.argonlane.config.Version, java.nio.charset.Charset);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(java.lang.String, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(java.lang.String, com.smushytaco.argonlane.config.Version, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public boolean needsRehash(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public boolean needsRehash(com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;)Z
+
+  public boolean needsRehash(java.lang.String, com.smushytaco.argonlane.config.Version);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/config/Version;)Z
+
+  public boolean needsRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;)Z
+
+  public boolean needsRehash(java.lang.String, java.nio.charset.Charset);
+    descriptor: (Ljava/lang/String;Ljava/nio/charset/Charset;)Z
+
+  public boolean needsRehash(com.smushytaco.argonlane.password.PasswordHash, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Ljava/nio/charset/Charset;)Z
+
+  public boolean needsRehash(java.lang.String, com.smushytaco.argonlane.config.Version, java.nio.charset.Charset);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Z
+
+  public boolean needsRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;Ljava/nio/charset/Charset;)Z
+
+  public boolean needsRehash(java.lang.String, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+
+  public boolean needsRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+
+  public boolean needsRehash(java.lang.String, com.smushytaco.argonlane.config.Version, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+
+  public boolean needsRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+
+  public com.smushytaco.argonlane.password.AssessedVerification verifyAndAssess(byte[], java.lang.String);
+    descriptor: ([BLjava/lang/String;)Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public com.smushytaco.argonlane.password.AssessedVerification verifyAndAssess(char[], java.lang.String);
+    descriptor: ([CLjava/lang/String;)Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public com.smushytaco.argonlane.password.AssessedVerification verifyAndAssess(char[], java.nio.charset.Charset, java.lang.String);
+    descriptor: ([CLjava/nio/charset/Charset;Ljava/lang/String;)Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public com.smushytaco.argonlane.password.AssessedVerification verifyAndAssess(byte[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([BLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public com.smushytaco.argonlane.password.AssessedVerification verifyAndAssess(char[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public com.smushytaco.argonlane.password.AssessedVerification verifyAndAssess(char[], java.nio.charset.Charset, com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLjava/nio/charset/Charset;Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public com.smushytaco.argonlane.password.UpgradeResult verifyAndRehash(byte[], java.lang.String);
+    descriptor: ([BLjava/lang/String;)Lcom/smushytaco/argonlane/password/UpgradeResult;
+
+  public com.smushytaco.argonlane.password.UpgradeResult verifyAndRehash(char[], java.lang.String);
+    descriptor: ([CLjava/lang/String;)Lcom/smushytaco/argonlane/password/UpgradeResult;
+
+  public com.smushytaco.argonlane.password.UpgradeResult verifyAndRehash(char[], java.nio.charset.Charset, java.lang.String);
+    descriptor: ([CLjava/nio/charset/Charset;Ljava/lang/String;)Lcom/smushytaco/argonlane/password/UpgradeResult;
+
+  public com.smushytaco.argonlane.password.UpgradeResult verifyAndRehash(byte[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([BLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/UpgradeResult;
+
+  public com.smushytaco.argonlane.password.UpgradeResult verifyAndRehash(char[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/UpgradeResult;
+
+  public com.smushytaco.argonlane.password.UpgradeResult verifyAndRehash(char[], java.nio.charset.Charset, com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLjava/nio/charset/Charset;Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/UpgradeResult;
+
+  public com.smushytaco.argonlane.password.PasswordWriteResult writeAfterAuthentication(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/password/PasswordWriteResult;
+
+  public com.smushytaco.argonlane.password.PasswordWriteResult writeAfterAuthentication(char[]);
+    descriptor: ([C)Lcom/smushytaco/argonlane/password/PasswordWriteResult;
+
+  public com.smushytaco.argonlane.password.PasswordWriteResult writeAfterAuthentication(char[], java.nio.charset.Charset);
+    descriptor: ([CLjava/nio/charset/Charset;)Lcom/smushytaco/argonlane/password/PasswordWriteResult;
+
+  public byte[] deriveKey(byte[], byte[], int);
+    descriptor: ([B[BI)[B
+
+  public byte[] deriveKey(char[], byte[], int);
+    descriptor: ([C[BI)[B
+
+  public byte[] deriveKey(char[], java.nio.charset.Charset, byte[], int);
+    descriptor: ([CLjava/nio/charset/Charset;[BI)[B
+
+  public void deriveKeyInto(byte[], byte[], byte[]);
+    descriptor: ([B[B[B)V
+
+  public void deriveKeyInto(char[], byte[], byte[]);
+    descriptor: ([C[B[B)V
+
+  public void deriveKeyInto(char[], java.nio.charset.Charset, byte[], byte[]);
+    descriptor: ([CLjava/nio/charset/Charset;[B[B)V
+
+  public void deriveKeyInto(byte[], byte[], byte[], com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([B[B[BLcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(char[], byte[], byte[], com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([C[B[BLcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(char[], java.nio.charset.Charset, byte[], byte[], com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([CLjava/nio/charset/Charset;[B[BLcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(byte[], byte[], byte[], int, int);
+    descriptor: ([B[B[BII)V
+
+  public void deriveKeyInto(char[], byte[], byte[], int, int);
+    descriptor: ([C[B[BII)V
+
+  public void deriveKeyInto(char[], java.nio.charset.Charset, byte[], byte[], int, int);
+    descriptor: ([CLjava/nio/charset/Charset;[B[BII)V
+
+  public void deriveKeyInto(byte[], byte[], byte[], int, int, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([B[B[BIILcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(char[], byte[], byte[], int, int, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([C[B[BIILcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(char[], java.nio.charset.Charset, byte[], byte[], int, int, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([CLjava/nio/charset/Charset;[B[BIILcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(byte[], byte[], java.lang.foreign.MemorySegment);
+    descriptor: ([B[BLjava/lang/foreign/MemorySegment;)V
+
+  public void deriveKeyInto(char[], byte[], java.lang.foreign.MemorySegment);
+    descriptor: ([C[BLjava/lang/foreign/MemorySegment;)V
+
+  public void deriveKeyInto(char[], java.nio.charset.Charset, byte[], java.lang.foreign.MemorySegment);
+    descriptor: ([CLjava/nio/charset/Charset;[BLjava/lang/foreign/MemorySegment;)V
+
+  public void deriveKeyInto(byte[], byte[], java.lang.foreign.MemorySegment, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([B[BLjava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(char[], byte[], java.lang.foreign.MemorySegment, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([C[BLjava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(char[], java.nio.charset.Charset, byte[], java.lang.foreign.MemorySegment, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([CLjava/nio/charset/Charset;[BLjava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(java.nio.ByteBuffer, java.nio.ByteBuffer, java.nio.ByteBuffer);
+    descriptor: (Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)V
+
+  public void deriveKeyInto(java.nio.ByteBuffer, java.nio.ByteBuffer, java.nio.ByteBuffer, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: (Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void deriveKeyInto(java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;)V
+
+  public void deriveKeyInto(java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: (Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public com.smushytaco.argonlane.Secret deriveSecret(byte[], byte[], int);
+    descriptor: ([B[BI)Lcom/smushytaco/argonlane/Secret;
+
+  public com.smushytaco.argonlane.Secret deriveSecret(char[], byte[], int);
+    descriptor: ([C[BI)Lcom/smushytaco/argonlane/Secret;
+
+  public com.smushytaco.argonlane.Secret deriveSecret(char[], java.nio.charset.Charset, byte[], int);
+    descriptor: ([CLjava/nio/charset/Charset;[BI)Lcom/smushytaco/argonlane/Secret;
+
+  public javax.crypto.SecretKey deriveSecretKey(byte[], byte[], java.lang.String, int);
+    descriptor: ([B[BLjava/lang/String;I)Ljavax/crypto/SecretKey;
+
+  public javax.crypto.SecretKey deriveSecretKey(char[], byte[], java.lang.String, int);
+    descriptor: ([C[BLjava/lang/String;I)Ljavax/crypto/SecretKey;
+
+  public javax.crypto.SecretKey deriveSecretKey(char[], java.nio.charset.Charset, byte[], java.lang.String, int);
+    descriptor: ([CLjava/nio/charset/Charset;[BLjava/lang/String;I)Ljavax/crypto/SecretKey;
+
+  public boolean verifyRaw(byte[], byte[], byte[]);
+    descriptor: ([B[B[B)Z
+
+  public boolean verifyRaw(char[], byte[], byte[]);
+    descriptor: ([C[B[B)Z
+
+  public boolean verifyRaw(char[], java.nio.charset.Charset, byte[], byte[]);
+    descriptor: ([CLjava/nio/charset/Charset;[B[B)Z
+
+  public com.smushytaco.argonlane.report.IterationCalibration calibrateIterations(java.time.Duration);
+    descriptor: (Ljava/time/Duration;)Lcom/smushytaco/argonlane/report/IterationCalibration;
+
+  public com.smushytaco.argonlane.report.IterationCalibration calibrateIterations(java.time.Duration, long);
+    descriptor: (Ljava/time/Duration;J)Lcom/smushytaco/argonlane/report/IterationCalibration;
+}
+public final class com.smushytaco.argonlane.Argon2$Builder {
+  public com.smushytaco.argonlane.Argon2$Builder withoutSecret();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder clearKeyId();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder clearAssociatedData();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder profile(com.smushytaco.argonlane.password.PasswordProfile);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordProfile;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder saltLength(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder secureRandom(java.security.SecureRandom);
+    descriptor: (Ljava/security/SecureRandom;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder runtime(com.smushytaco.argonlane.Argon2Runtime);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2Runtime;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder verificationPolicy(com.smushytaco.argonlane.config.VerificationPolicy);
+    descriptor: (Lcom/smushytaco/argonlane/config/VerificationPolicy;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder secret(com.smushytaco.argonlane.Secret);
+    descriptor: (Lcom/smushytaco/argonlane/Secret;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder keyring(com.smushytaco.argonlane.password.PepperKeyring);
+    descriptor: (Lcom/smushytaco/argonlane/password/PepperKeyring;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder parameters(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder algorithm(com.smushytaco.argonlane.config.Algorithm);
+    descriptor: (Lcom/smushytaco/argonlane/config/Algorithm;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder version(com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder iterations(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder parallelism(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder outputLength(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder keyId(com.smushytaco.argonlane.config.KeyId);
+    descriptor: (Lcom/smushytaco/argonlane/config/KeyId;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder associatedData(com.smushytaco.argonlane.config.AssociatedData);
+    descriptor: (Lcom/smushytaco/argonlane/config/AssociatedData;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder memory(com.smushytaco.argonlane.memory.MemorySize);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2$Builder variableOutputLength();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2$Builder;
+
+  public com.smushytaco.argonlane.Argon2 build();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2;
+}
+public final class com.smushytaco.argonlane.Argon2Runtime implements java.lang.AutoCloseable {
+  public static final int MAX_WORKERS = 1024;
+    descriptor: I
+  public static final int DEFAULT_CONCURRENCY = 2;
+    descriptor: I
+  public static final int DEFAULT_QUEUE_CAPACITY = 8;
+    descriptor: I
+  public static final long DEFAULT_TIMEOUT_MILLIS = 250l;
+    descriptor: J
+  public static final int DEFAULT_WORKER_CAP = 4;
+    descriptor: I
+  public static final int DEFAULT_MAX_CACHED_WORKSPACES = 2;
+    descriptor: I
+  public static final java.time.Duration DEFAULT_WORKSPACE_IDLE_TIMEOUT;
+    descriptor: Ljava/time/Duration;
+  public static final com.smushytaco.argonlane.memory.MemorySize DEFAULT_SENSITIVE_MEMORY_BUDGET;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static void shutdownShared();
+    descriptor: ()V
+
+  public static int defaultWorkerThreads();
+    descriptor: ()I
+
+  public static int sustainedLoadWorkerThreads();
+    descriptor: ()I
+
+  public static com.smushytaco.argonlane.memory.MemorySize defaultWorkspaceMemoryBudget(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize sustainedLoadWorkspaceMemoryBudget(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize defaultMaxCachedMemory(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.Argon2Runtime shared();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2Runtime;
+
+  public com.smushytaco.argonlane.memory.MemoryLock workspaceMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public com.smushytaco.argonlane.memory.MemoryLock temporaryMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public synchronized com.smushytaco.argonlane.report.SensitiveMemoryStats temporaryMemoryStats();
+    descriptor: ()Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+
+  public com.smushytaco.argonlane.memory.MemoryLock pepperMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public synchronized com.smushytaco.argonlane.report.SensitiveMemoryStats pepperMemoryStats();
+    descriptor: ()Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+
+  public com.smushytaco.argonlane.memory.MemoryLock derivedKeyMemoryLock();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public synchronized com.smushytaco.argonlane.report.SensitiveMemoryStats derivedKeyMemoryStats();
+    descriptor: ()Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget sensitiveMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget temporaryMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget pepperMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget derivedKeyMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryLockAllowance memoryLockAllowance();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+
+  public synchronized com.smushytaco.argonlane.report.SensitiveMemoryStats sensitiveMemoryStats();
+    descriptor: ()Lcom/smushytaco/argonlane/report/SensitiveMemoryStats;
+
+  public com.smushytaco.argonlane.Secret copySecret(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/Secret;
+
+  public com.smushytaco.argonlane.Secret copySecret(java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;)Lcom/smushytaco/argonlane/Secret;
+
+  public boolean adjustMemoryLockLimits();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult memoryLockAdjustment();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public com.smushytaco.argonlane.platform.MemoryLockDiagnostics memoryLockDiagnostics();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockDiagnostics;
+
+  public com.smushytaco.argonlane.platform.RuntimeInfo runtimeInfo();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/RuntimeInfo;
+
+  public static com.smushytaco.argonlane.platform.NativeDiagnostics diagnostics();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/NativeDiagnostics;
+
+  public int workerThreads();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.config.WorkerScheduling workerScheduling();
+    descriptor: ()Lcom/smushytaco/argonlane/config/WorkerScheduling;
+
+  public int maxConcurrentOperations();
+    descriptor: ()I
+
+  public int maxQueuedOperations();
+    descriptor: ()I
+
+  public java.time.Duration admissionTimeout();
+    descriptor: ()Ljava/time/Duration;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget workspaceMemoryBudget();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting workspaceMemoryBudgetSetting();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public synchronized com.smushytaco.argonlane.Argon2Runtime$Registration addListener(com.smushytaco.argonlane.listener.Argon2Listener);
+    descriptor: (Lcom/smushytaco/argonlane/listener/Argon2Listener;)Lcom/smushytaco/argonlane/Argon2Runtime$Registration;
+
+  public com.smushytaco.argonlane.listener.Argon2Listener listener();
+    descriptor: ()Lcom/smushytaco/argonlane/listener/Argon2Listener;
+
+  public synchronized boolean isClosed();
+    descriptor: ()Z
+
+  public static boolean isAvailable();
+    descriptor: ()Z
+
+  public boolean workspacePooling();
+    descriptor: ()Z
+
+  public java.time.Duration workspaceIdleTimeout();
+    descriptor: ()Ljava/time/Duration;
+
+  public int maxCachedWorkspaces();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.memory.MemoryBudget maxCachedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting maxCachedMemorySetting();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public synchronized com.smushytaco.argonlane.report.WorkspaceCacheStats workspaceCacheStats();
+    descriptor: ()Lcom/smushytaco/argonlane/report/WorkspaceCacheStats;
+
+  public synchronized com.smushytaco.argonlane.report.Statistics statistics();
+    descriptor: ()Lcom/smushytaco/argonlane/report/Statistics;
+
+  public static com.smushytaco.argonlane.memory.MemorySize workspaceCharge(com.smushytaco.argonlane.config.Argon2Parameters, com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceCharge(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult probeMemoryLock(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult probeMemoryLock(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public com.smushytaco.argonlane.lowlevel.Argon2Workspace allocateWorkspace(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;
+
+  public com.smushytaco.argonlane.lowlevel.Argon2Blocks allocateBlocks(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;
+
+  public void close();
+    descriptor: ()V
+
+  public static com.smushytaco.argonlane.Argon2Runtime$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder toBuilder();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public static int sustainedLoadSlots(int);
+    descriptor: (I)I
+}
+public final class com.smushytaco.argonlane.Argon2Runtime$Builder {
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workspaceIdleTimeout(java.time.Duration);
+    descriptor: (Ljava/time/Duration;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workspacePooling(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workspacePooling(com.smushytaco.argonlane.memory.Automatic);
+    descriptor: (Lcom/smushytaco/argonlane/memory/Automatic;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder maxCachedWorkspaces(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder maxCachedWorkspaces(com.smushytaco.argonlane.memory.Automatic);
+    descriptor: (Lcom/smushytaco/argonlane/memory/Automatic;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder maxCachedMemory(com.smushytaco.argonlane.memory.MemoryBudgetSetting);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder sustainedLoad();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder sustainedLoad(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workerScheduling(com.smushytaco.argonlane.config.WorkerScheduling);
+    descriptor: (Lcom/smushytaco/argonlane/config/WorkerScheduling;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workerScheduling(com.smushytaco.argonlane.memory.Automatic);
+    descriptor: (Lcom/smushytaco/argonlane/memory/Automatic;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workerThreads(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workerThreads(com.smushytaco.argonlane.memory.Automatic);
+    descriptor: (Lcom/smushytaco/argonlane/memory/Automatic;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder maxConcurrentOperations(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder maxConcurrentOperations(com.smushytaco.argonlane.memory.Automatic);
+    descriptor: (Lcom/smushytaco/argonlane/memory/Automatic;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workspaceMemoryBudget(com.smushytaco.argonlane.memory.MemoryBudgetSetting);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder maxQueuedOperations(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder admissionTimeout(java.time.Duration);
+    descriptor: (Ljava/time/Duration;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder temporaryMemoryLock(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder pepperMemoryLock(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder derivedKeyMemoryLock(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder sensitiveMemoryBudget(com.smushytaco.argonlane.memory.MemoryBudget);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudget;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder temporaryMemoryBudget(com.smushytaco.argonlane.memory.MemoryBudget);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudget;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder pepperMemoryBudget(com.smushytaco.argonlane.memory.MemoryBudget);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudget;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder derivedKeyMemoryBudget(com.smushytaco.argonlane.memory.MemoryBudget);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudget;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder memoryLockAllowance(com.smushytaco.argonlane.memory.MemoryLockAllowance);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder workspaceMemoryLock(com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder adjustMemoryLockLimits(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime$Builder listener(com.smushytaco.argonlane.listener.Argon2Listener);
+    descriptor: (Lcom/smushytaco/argonlane/listener/Argon2Listener;)Lcom/smushytaco/argonlane/Argon2Runtime$Builder;
+
+  public com.smushytaco.argonlane.Argon2Runtime build();
+    descriptor: ()Lcom/smushytaco/argonlane/Argon2Runtime;
+}
+public interface com.smushytaco.argonlane.Argon2Runtime$Registration extends java.lang.AutoCloseable {
+  public abstract void close();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.Secret implements java.lang.AutoCloseable {
+  public static com.smushytaco.argonlane.Secret copyOf(byte[], com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: ([BLcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/Secret;
+
+  public static com.smushytaco.argonlane.Secret copyOf(java.lang.foreign.MemorySegment, com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Ljava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/Secret;
+
+  public synchronized boolean isLocked();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult memoryLockResult();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public static com.smushytaco.argonlane.Secret copyOf(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/Secret;
+
+  public static com.smushytaco.argonlane.Secret copyOf(java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;)Lcom/smushytaco/argonlane/Secret;
+
+  public long length();
+    descriptor: ()J
+
+  public boolean isClosed();
+    descriptor: ()Z
+
+  public void copyTo(java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;)V
+
+  public synchronized void close();
+    descriptor: ()V
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public final class com.smushytaco.argonlane.config.Algorithm extends java.lang.Enum<com.smushytaco.argonlane.config.Algorithm> {
+  public static final com.smushytaco.argonlane.config.Algorithm ARGON2D;
+    descriptor: Lcom/smushytaco/argonlane/config/Algorithm;
+  public static final com.smushytaco.argonlane.config.Algorithm ARGON2I;
+    descriptor: Lcom/smushytaco/argonlane/config/Algorithm;
+  public static final com.smushytaco.argonlane.config.Algorithm ARGON2ID;
+    descriptor: Lcom/smushytaco/argonlane/config/Algorithm;
+  public static com.smushytaco.argonlane.config.Algorithm[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public static com.smushytaco.argonlane.config.Algorithm valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public int id();
+    descriptor: ()I
+
+  public java.lang.String phcName();
+    descriptor: ()Ljava/lang/String;
+
+  public static com.smushytaco.argonlane.config.Algorithm fromId(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public static com.smushytaco.argonlane.config.Algorithm parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/Algorithm;
+}
+public final class com.smushytaco.argonlane.config.Argon2Limits {
+  public static final int MAX_PHC_LENGTH = 512;
+    descriptor: I
+  public static final com.smushytaco.argonlane.memory.MemorySize DEFAULT_MAX_MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final int DEFAULT_MAX_ITERATIONS = 6;
+    descriptor: I
+  public static final int DEFAULT_MAX_PARALLELISM = 8;
+    descriptor: I
+  public static final com.smushytaco.argonlane.memory.MemorySize DEFAULT_MAX_PASSWORD_SIZE;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final long MAX_PASSWORD_LENGTH = 4294967295l;
+    descriptor: J
+  public static final int MIN_SALT_LENGTH = 8;
+    descriptor: I
+  public static final long MAX_SALT_LENGTH = 4294967295l;
+    descriptor: J
+  public static final int RECOMMENDED_SALT_LENGTH = 16;
+    descriptor: I
+  public static final long MAX_SECRET_LENGTH = 4294967295l;
+    descriptor: J
+  public static final com.smushytaco.argonlane.memory.MemorySize MIN_MEMORY_PER_LANE;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final com.smushytaco.argonlane.memory.MemorySize MAX_MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final int MIN_ITERATIONS = 1;
+    descriptor: I
+  public static final long MAX_ITERATIONS = 4294967295l;
+    descriptor: J
+  public static final int MIN_PARALLELISM = 1;
+    descriptor: I
+  public static final int MAX_PARALLELISM = 16777215;
+    descriptor: I
+  public static final int MIN_OUTPUT_LENGTH = 4;
+    descriptor: I
+  public static final long MAX_OUTPUT_LENGTH = 4294967295l;
+    descriptor: J
+  public static final int MAX_KEY_ID_LENGTH = 8;
+    descriptor: I
+  public static final int MAX_DATA_LENGTH = 32;
+    descriptor: I
+  public static final int MIN_PHC_OUTPUT_LENGTH = 10;
+    descriptor: I
+  public static final int MAX_PHC_OUTPUT_LENGTH = 64;
+    descriptor: I
+  public static final int MAX_PHC_SALT_LENGTH = 48;
+    descriptor: I
+}
+public final class com.smushytaco.argonlane.config.Argon2ParameterFields extends java.lang.Record {
+  public com.smushytaco.argonlane.config.Argon2ParameterFields(com.smushytaco.argonlane.memory.MemorySize, long, int, com.smushytaco.argonlane.config.KeyId, com.smushytaco.argonlane.config.AssociatedData);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;JILcom/smushytaco/argonlane/config/KeyId;Lcom/smushytaco/argonlane/config/AssociatedData;)V
+
+  public static com.smushytaco.argonlane.config.Argon2ParameterFields parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/Argon2ParameterFields;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters resolve(com.smushytaco.argonlane.config.Algorithm, com.smushytaco.argonlane.config.Version, java.util.OptionalLong);
+    descriptor: (Lcom/smushytaco/argonlane/config/Algorithm;Lcom/smushytaco/argonlane/config/Version;Ljava/util/OptionalLong;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public java.lang.String encode();
+    descriptor: ()Ljava/lang/String;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.memory.MemorySize memory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long iterations();
+    descriptor: ()J
+
+  public int parallelism();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.config.KeyId keyId();
+    descriptor: ()Lcom/smushytaco/argonlane/config/KeyId;
+
+  public com.smushytaco.argonlane.config.AssociatedData associatedData();
+    descriptor: ()Lcom/smushytaco/argonlane/config/AssociatedData;
+}
+public final class com.smushytaco.argonlane.config.Argon2Parameters extends java.lang.Record {
+  public static final com.smushytaco.argonlane.memory.MemorySize DEFAULT_MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final long DEFAULT_ITERATIONS = 3l;
+    descriptor: J
+  public static final int DEFAULT_PARALLELISM = 4;
+    descriptor: I
+  public static final long DEFAULT_OUTPUT_LENGTH = 32l;
+    descriptor: J
+  public static final com.smushytaco.argonlane.memory.MemorySize RUST_CRYPTO_DEFAULT_MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final long RUST_CRYPTO_DEFAULT_ITERATIONS = 2l;
+    descriptor: J
+  public static final int RUST_CRYPTO_DEFAULT_PARALLELISM = 1;
+    descriptor: I
+  public com.smushytaco.argonlane.config.Argon2Parameters(com.smushytaco.argonlane.config.Algorithm, com.smushytaco.argonlane.config.Version, com.smushytaco.argonlane.memory.MemorySize, long, int, java.util.OptionalLong, com.smushytaco.argonlane.config.KeyId, com.smushytaco.argonlane.config.AssociatedData);
+    descriptor: (Lcom/smushytaco/argonlane/config/Algorithm;Lcom/smushytaco/argonlane/config/Version;Lcom/smushytaco/argonlane/memory/MemorySize;JILjava/util/OptionalLong;Lcom/smushytaco/argonlane/config/KeyId;Lcom/smushytaco/argonlane/config/AssociatedData;)V
+
+  public static com.smushytaco.argonlane.config.Argon2Parameters rustCryptoDefaults();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public static com.smushytaco.argonlane.config.Argon2Parameters rfc9106LowMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public static com.smushytaco.argonlane.config.Argon2Parameters rfc9106HighMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long blockCount();
+    descriptor: ()J
+
+  public com.smushytaco.argonlane.config.Argon2ParameterFields fields();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2ParameterFields;
+
+  public java.lang.String encodeParams();
+    descriptor: ()Ljava/lang/String;
+
+  public static com.smushytaco.argonlane.config.Argon2Parameters$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder toBuilder();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.config.Algorithm algorithm();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public com.smushytaco.argonlane.config.Version version();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Version;
+
+  public com.smushytaco.argonlane.memory.MemorySize memory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long iterations();
+    descriptor: ()J
+
+  public int parallelism();
+    descriptor: ()I
+
+  public java.util.OptionalLong outputLength();
+    descriptor: ()Ljava/util/OptionalLong;
+
+  public com.smushytaco.argonlane.config.KeyId keyId();
+    descriptor: ()Lcom/smushytaco/argonlane/config/KeyId;
+
+  public com.smushytaco.argonlane.config.AssociatedData associatedData();
+    descriptor: ()Lcom/smushytaco/argonlane/config/AssociatedData;
+}
+public final class com.smushytaco.argonlane.config.Argon2Parameters$Builder {
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder clearKeyId();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder clearAssociatedData();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder algorithm(com.smushytaco.argonlane.config.Algorithm);
+    descriptor: (Lcom/smushytaco/argonlane/config/Algorithm;)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder version(com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder iterations(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder parallelism(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder outputLength(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder keyId(com.smushytaco.argonlane.config.KeyId);
+    descriptor: (Lcom/smushytaco/argonlane/config/KeyId;)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder associatedData(com.smushytaco.argonlane.config.AssociatedData);
+    descriptor: (Lcom/smushytaco/argonlane/config/AssociatedData;)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder variableOutputLength();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters$Builder memory(com.smushytaco.argonlane.memory.MemorySize);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/config/Argon2Parameters$Builder;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters build();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+}
+public final class com.smushytaco.argonlane.config.AssociatedData extends com.smushytaco.argonlane.config.PhcMetadata {
+  public static final int MAX_LENGTH = 32;
+    descriptor: I
+  public static com.smushytaco.argonlane.config.AssociatedData empty();
+    descriptor: ()Lcom/smushytaco/argonlane/config/AssociatedData;
+
+  public static com.smushytaco.argonlane.config.AssociatedData of(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/config/AssociatedData;
+
+  public static com.smushytaco.argonlane.config.AssociatedData fromBase64(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/AssociatedData;
+}
+public final class com.smushytaco.argonlane.config.KeyId extends com.smushytaco.argonlane.config.PhcMetadata {
+  public static final int MAX_LENGTH = 8;
+    descriptor: I
+  public static com.smushytaco.argonlane.config.KeyId empty();
+    descriptor: ()Lcom/smushytaco/argonlane/config/KeyId;
+
+  public static com.smushytaco.argonlane.config.KeyId of(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/config/KeyId;
+
+  public static com.smushytaco.argonlane.config.KeyId fromBase64(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/KeyId;
+}
+public abstract class com.smushytaco.argonlane.config.PhcMetadata {
+  public final byte[] bytes();
+    descriptor: ()[B
+
+  public final java.lang.String base64();
+    descriptor: ()Ljava/lang/String;
+
+  public final int length();
+    descriptor: ()I
+
+  public final boolean isEmpty();
+    descriptor: ()Z
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public final int hashCode();
+    descriptor: ()I
+}
+public final class com.smushytaco.argonlane.config.VerificationPolicy {
+  public static com.smushytaco.argonlane.config.VerificationPolicy defaults();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy;
+
+  public java.util.Set<com.smushytaco.argonlane.config.Algorithm> allowedAlgorithms();
+    descriptor: ()Ljava/util/Set;
+
+  public java.util.Set<com.smushytaco.argonlane.config.Version> allowedVersions();
+    descriptor: ()Ljava/util/Set;
+
+  public int maxEncodedLength();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.memory.MemorySize maxMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long maxIterations();
+    descriptor: ()J
+
+  public int maxParallelism();
+    descriptor: ()I
+
+  public int maxSaltLength();
+    descriptor: ()I
+
+  public int maxTagLength();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.memory.MemorySize maxPasswordSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public java.util.Optional<com.smushytaco.argonlane.config.Version> versionlessAs();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.RehashPolicy> rehashPolicy();
+    descriptor: ()Ljava/util/Optional;
+
+  public boolean acceptUnpeppered();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder toBuilder();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public void checkPasswordLength(long);
+    descriptor: (J)V
+
+  public static com.smushytaco.argonlane.config.VerificationPolicy$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+}
+public final class com.smushytaco.argonlane.config.VerificationPolicy$Builder {
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder rejectVersionless();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder defaultRehashPolicy();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder allowedAlgorithms(java.util.Set<com.smushytaco.argonlane.config.Algorithm>);
+    descriptor: (Ljava/util/Set;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder allowedVersions(java.util.Set<com.smushytaco.argonlane.config.Version>);
+    descriptor: (Ljava/util/Set;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxEncodedLength(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxMemory(com.smushytaco.argonlane.memory.MemorySize);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxIterations(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxParallelism(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxSaltLength(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxTagLength(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder maxPasswordSize(com.smushytaco.argonlane.memory.MemorySize);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder versionlessAs(com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder rehashPolicy(com.smushytaco.argonlane.migration.RehashPolicy);
+    descriptor: (Lcom/smushytaco/argonlane/migration/RehashPolicy;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder acceptUnpeppered(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder allowedAlgorithms(com.smushytaco.argonlane.config.Algorithm...);
+    descriptor: ([Lcom/smushytaco/argonlane/config/Algorithm;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy$Builder allowedVersions(com.smushytaco.argonlane.config.Version...);
+    descriptor: ([Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/config/VerificationPolicy$Builder;
+
+  public com.smushytaco.argonlane.config.VerificationPolicy build();
+    descriptor: ()Lcom/smushytaco/argonlane/config/VerificationPolicy;
+}
+public final class com.smushytaco.argonlane.config.Version extends java.lang.Enum<com.smushytaco.argonlane.config.Version> {
+  public static final com.smushytaco.argonlane.config.Version V10;
+    descriptor: Lcom/smushytaco/argonlane/config/Version;
+  public static final com.smushytaco.argonlane.config.Version V13;
+    descriptor: Lcom/smushytaco/argonlane/config/Version;
+  public static com.smushytaco.argonlane.config.Version[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/config/Version;
+
+  public static com.smushytaco.argonlane.config.Version valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/Version;
+
+  public int number();
+    descriptor: ()I
+
+  public static com.smushytaco.argonlane.config.Version fromNumber(int);
+    descriptor: (I)Lcom/smushytaco/argonlane/config/Version;
+}
+public final class com.smushytaco.argonlane.config.WorkerScheduling extends java.lang.Enum<com.smushytaco.argonlane.config.WorkerScheduling> {
+  public static final com.smushytaco.argonlane.config.WorkerScheduling SHARED;
+    descriptor: Lcom/smushytaco/argonlane/config/WorkerScheduling;
+  public static final com.smushytaco.argonlane.config.WorkerScheduling ISOLATED;
+    descriptor: Lcom/smushytaco/argonlane/config/WorkerScheduling;
+  public static com.smushytaco.argonlane.config.WorkerScheduling[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/config/WorkerScheduling;
+
+  public static com.smushytaco.argonlane.config.WorkerScheduling valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/config/WorkerScheduling;
+}
+public final class com.smushytaco.argonlane.exception.AdmissionTimeoutException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.AdmissionTimeoutException();
+    descriptor: ()V
+}
+public class com.smushytaco.argonlane.exception.Argon2Exception extends java.lang.RuntimeException {
+  public com.smushytaco.argonlane.exception.Argon2Exception(com.smushytaco.argonlane.platform.FailureStage, com.smushytaco.argonlane.platform.FailureReason);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureStage;Lcom/smushytaco/argonlane/platform/FailureReason;)V
+
+  public com.smushytaco.argonlane.platform.FailureStage stage();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/FailureStage;
+
+  public com.smushytaco.argonlane.platform.FailureReason reason();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/FailureReason;
+}
+public final class com.smushytaco.argonlane.exception.MalformedPasswordException extends java.lang.IllegalArgumentException {
+  public com.smushytaco.argonlane.exception.MalformedPasswordException();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.exception.MemoryAllocationException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.MemoryAllocationException();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.exception.MemoryLockException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.MemoryLockException();
+    descriptor: ()V
+
+  public com.smushytaco.argonlane.exception.MemoryLockException(com.smushytaco.argonlane.platform.FailureStage, com.smushytaco.argonlane.platform.MemoryLockResult);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureStage;Lcom/smushytaco/argonlane/platform/MemoryLockResult;)V
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult result();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+}
+public final class com.smushytaco.argonlane.exception.NativeAccessException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.NativeAccessException();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.exception.NativeExecutionException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.NativeExecutionException(com.smushytaco.argonlane.platform.FailureReason);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureReason;)V
+}
+public class com.smushytaco.argonlane.exception.NativeLibraryException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.NativeLibraryException(com.smushytaco.argonlane.platform.FailureReason);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureReason;)V
+}
+public final class com.smushytaco.argonlane.exception.NativeLibraryIntegrityException extends com.smushytaco.argonlane.exception.NativeLibraryException {
+  public com.smushytaco.argonlane.exception.NativeLibraryIntegrityException();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.exception.NativeLibraryVersionException extends com.smushytaco.argonlane.exception.NativeLibraryException {
+  public com.smushytaco.argonlane.exception.NativeLibraryVersionException();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.exception.PasswordPolicyException extends java.lang.IllegalArgumentException {
+  public com.smushytaco.argonlane.exception.PasswordPolicyException(com.smushytaco.argonlane.password.PasswordPolicyViolation);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;)V
+
+  public com.smushytaco.argonlane.password.PasswordPolicyViolation violation();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+}
+public final class com.smushytaco.argonlane.exception.PepperProviderException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.PepperProviderException();
+    descriptor: ()V
+}
+public final class com.smushytaco.argonlane.exception.ResourceLimitException extends com.smushytaco.argonlane.exception.Argon2Exception {
+  public com.smushytaco.argonlane.exception.ResourceLimitException(com.smushytaco.argonlane.platform.FailureReason);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureReason;)V
+}
+public interface com.smushytaco.argonlane.listener.Argon2Listener {
+  public static com.smushytaco.argonlane.listener.Argon2Listener combine(com.smushytaco.argonlane.listener.Argon2Listener...);
+    descriptor: ([Lcom/smushytaco/argonlane/listener/Argon2Listener;)Lcom/smushytaco/argonlane/listener/Argon2Listener;
+
+  public default void onCompleted(com.smushytaco.argonlane.report.OperationReport);
+    descriptor: (Lcom/smushytaco/argonlane/report/OperationReport;)V
+
+  public default void onAdmissionFailure(com.smushytaco.argonlane.report.AdmissionFailureReport);
+    descriptor: (Lcom/smushytaco/argonlane/report/AdmissionFailureReport;)V
+
+  public default void onRejected(com.smushytaco.argonlane.report.RejectionReport);
+    descriptor: (Lcom/smushytaco/argonlane/report/RejectionReport;)V
+}
+public final class com.smushytaco.argonlane.lowlevel.Argon2Blocks implements java.lang.AutoCloseable {
+  public static final int BLOCK_BYTES = 1024;
+    descriptor: I
+  public static final int BLOCK_ALIGNMENT = 64;
+    descriptor: I
+  public static final int WORDS_PER_BLOCK = 128;
+    descriptor: I
+  public boolean isClosed();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult memoryLockResult();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public boolean isLocked();
+    descriptor: ()Z
+
+  public static com.smushytaco.argonlane.lowlevel.Argon2Blocks allocate(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;
+
+  public static com.smushytaco.argonlane.lowlevel.Argon2Blocks allocate(com.smushytaco.argonlane.config.Argon2Parameters, com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;
+
+  public static com.smushytaco.argonlane.lowlevel.Argon2Blocks wrap(java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;)Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;
+
+  public long blockCount();
+    descriptor: ()J
+
+  public long getWord(long, int);
+    descriptor: (JI)J
+
+  public void setWord(long, int, long);
+    descriptor: (JIJ)V
+
+  public void copyBlockTo(long, java.lang.foreign.MemorySegment);
+    descriptor: (JLjava/lang/foreign/MemorySegment;)V
+
+  public void xorBlock(long, long);
+    descriptor: (JJ)V
+
+  public void clear();
+    descriptor: ()V
+
+  public void close();
+    descriptor: ()V
+
+  public com.smushytaco.argonlane.memory.MemorySize size();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize allocationSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+}
+public final class com.smushytaco.argonlane.lowlevel.Argon2LowLevel {
+  public void hashPasswordInto(java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;)V
+
+  public void hashPasswordIntoWithMemory(java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: (Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void fillMemory(java.lang.foreign.MemorySegment, java.lang.foreign.MemorySegment, com.smushytaco.argonlane.lowlevel.Argon2Blocks);
+    descriptor: (Ljava/lang/foreign/MemorySegment;Ljava/lang/foreign/MemorySegment;Lcom/smushytaco/argonlane/lowlevel/Argon2Blocks;)V
+
+  public void hashPasswordInto(byte[], byte[], byte[]);
+    descriptor: ([B[B[B)V
+
+  public void hashPasswordIntoWithMemory(byte[], byte[], byte[], com.smushytaco.argonlane.lowlevel.Argon2Workspace);
+    descriptor: ([B[B[BLcom/smushytaco/argonlane/lowlevel/Argon2Workspace;)V
+
+  public void fillMemory(byte[], byte[], com.smushytaco.argonlane.lowlevel.Argon2Blocks);
+    descriptor: ([B[BLcom/smushytaco/argonlane/lowlevel/Argon2Blocks;)V
+}
+public final class com.smushytaco.argonlane.lowlevel.Argon2Workspace implements java.lang.AutoCloseable {
+  public static com.smushytaco.argonlane.lowlevel.Argon2Workspace allocate(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;
+
+  public static com.smushytaco.argonlane.lowlevel.Argon2Workspace allocate(com.smushytaco.argonlane.config.Argon2Parameters, com.smushytaco.argonlane.memory.MemoryLock);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;Lcom/smushytaco/argonlane/memory/MemoryLock;)Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;
+
+  public static com.smushytaco.argonlane.lowlevel.Argon2Workspace wrap(java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;)Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;
+
+  public synchronized com.smushytaco.argonlane.lowlevel.Argon2Workspace view(com.smushytaco.argonlane.config.Argon2Parameters);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;)Lcom/smushytaco/argonlane/lowlevel/Argon2Workspace;
+
+  public long blockCount();
+    descriptor: ()J
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult memoryLockResult();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public synchronized boolean isLocked();
+    descriptor: ()Z
+
+  public synchronized boolean isClosed();
+    descriptor: ()Z
+
+  public synchronized void clear();
+    descriptor: ()V
+
+  public synchronized void close();
+    descriptor: ()V
+
+  public com.smushytaco.argonlane.memory.MemorySize size();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize allocationSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+}
+public final class com.smushytaco.argonlane.memory.Automatic extends java.lang.Enum<com.smushytaco.argonlane.memory.Automatic> implements com.smushytaco.argonlane.memory.MemoryLockAllowance, com.smushytaco.argonlane.memory.MutableMemoryLockAllowance {
+  public static final com.smushytaco.argonlane.memory.Automatic AUTOMATIC;
+    descriptor: Lcom/smushytaco/argonlane/memory/Automatic;
+  public static com.smushytaco.argonlane.memory.Automatic[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/memory/Automatic;
+
+  public static com.smushytaco.argonlane.memory.Automatic valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/Automatic;
+
+  public com.smushytaco.argonlane.memory.Automatic toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/Automatic;
+
+  public com.smushytaco.argonlane.memory.Automatic toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/Automatic;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public com.smushytaco.argonlane.memory.MutableMemoryLockAllowance toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryLockAllowance;
+
+  public com.smushytaco.argonlane.memory.MemoryLockAllowance toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+}
+public interface com.smushytaco.argonlane.memory.MemoryAmount extends com.smushytaco.argonlane.memory.MemoryBudgetInput,com.smushytaco.argonlane.memory.MemoryLockAllowanceInput {
+  public abstract long toBytes();
+    descriptor: ()J
+
+  public default long to(com.smushytaco.argonlane.memory.MemoryUnit);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryUnit;)J
+
+  public default long toExact(com.smushytaco.argonlane.memory.MemoryUnit);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryUnit;)J
+
+  public default long toKB();
+    descriptor: ()J
+
+  public default long toKBExact();
+    descriptor: ()J
+
+  public default long toKiB();
+    descriptor: ()J
+
+  public default long toKiBExact();
+    descriptor: ()J
+
+  public default long toMB();
+    descriptor: ()J
+
+  public default long toMBExact();
+    descriptor: ()J
+
+  public default long toMiB();
+    descriptor: ()J
+
+  public default long toMiBExact();
+    descriptor: ()J
+
+  public default long toGB();
+    descriptor: ()J
+
+  public default long toGBExact();
+    descriptor: ()J
+
+  public default long toGiB();
+    descriptor: ()J
+
+  public default long toGiBExact();
+    descriptor: ()J
+
+  public default long toTB();
+    descriptor: ()J
+
+  public default long toTBExact();
+    descriptor: ()J
+
+  public default long toTiB();
+    descriptor: ()J
+
+  public default long toTiBExact();
+    descriptor: ()J
+
+  public default long toPB();
+    descriptor: ()J
+
+  public default long toPBExact();
+    descriptor: ()J
+
+  public default long toPiB();
+    descriptor: ()J
+
+  public default long toPiBExact();
+    descriptor: ()J
+
+  public default long toEB();
+    descriptor: ()J
+
+  public default long toEBExact();
+    descriptor: ()J
+
+  public default long toEiB();
+    descriptor: ()J
+
+  public default long toEiBExact();
+    descriptor: ()J
+
+  public default boolean isZero();
+    descriptor: ()Z
+
+  public default boolean isGreaterThan(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Z
+
+  public default boolean isLessThan(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Z
+
+  public default com.smushytaco.argonlane.memory.MemorySize toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public default com.smushytaco.argonlane.memory.MutableMemorySize toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public default com.smushytaco.argonlane.memory.MutableMemoryBudget toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudget;
+
+  public default com.smushytaco.argonlane.memory.MemoryBudget toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public default com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+
+  public default com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public default com.smushytaco.argonlane.memory.MutableMemoryLockAllowance toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryLockAllowance;
+
+  public default com.smushytaco.argonlane.memory.MemoryLockAllowance toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+}
+public interface com.smushytaco.argonlane.memory.MemoryBudget extends com.smushytaco.argonlane.memory.MemoryBudgetSetting,com.smushytaco.argonlane.memory.MemoryBudgetInput {
+  public static com.smushytaco.argonlane.memory.MemoryBudget parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryBudget;
+}
+public final class com.smushytaco.argonlane.memory.MemoryBudget$Unlimited extends java.lang.Enum<com.smushytaco.argonlane.memory.MemoryBudget$Unlimited> implements com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MutableMemoryBudget {
+  public static final com.smushytaco.argonlane.memory.MemoryBudget$Unlimited INSTANCE;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+  public static com.smushytaco.argonlane.memory.MemoryBudget$Unlimited[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+
+  public static com.smushytaco.argonlane.memory.MemoryBudget$Unlimited valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget$Unlimited toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget$Unlimited toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public com.smushytaco.argonlane.memory.MutableMemoryBudget toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+}
+public interface com.smushytaco.argonlane.memory.MemoryBudgetInput extends com.smushytaco.argonlane.memory.MemoryBudgetSettingInput {
+  public abstract com.smushytaco.argonlane.memory.MemoryBudget toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public abstract com.smushytaco.argonlane.memory.MutableMemoryBudget toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudget;
+
+  public default com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+
+  public default com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+}
+public interface com.smushytaco.argonlane.memory.MemoryBudgetSetting extends com.smushytaco.argonlane.memory.MemoryBudgetSettingInput {
+  public static com.smushytaco.argonlane.memory.MemoryBudgetSetting parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+}
+public interface com.smushytaco.argonlane.memory.MemoryBudgetSettingInput {
+  public abstract com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public abstract com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+
+  public default boolean isFinite();
+    descriptor: ()Z
+
+  public default boolean isAutomatic();
+    descriptor: ()Z
+
+  public default boolean isUnlimited();
+    descriptor: ()Z
+
+  public default java.util.Optional<com.smushytaco.argonlane.memory.MemoryAmount> finiteAmount();
+    descriptor: ()Ljava/util/Optional;
+
+  public default java.util.Optional<com.smushytaco.argonlane.memory.MemorySize> finiteSize();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.memory.MemoryLock extends java.lang.Enum<com.smushytaco.argonlane.memory.MemoryLock> {
+  public static final com.smushytaco.argonlane.memory.MemoryLock OFF;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryLock;
+  public static final com.smushytaco.argonlane.memory.MemoryLock BEST_EFFORT;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryLock;
+  public static final com.smushytaco.argonlane.memory.MemoryLock REQUIRED;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryLock;
+  public static com.smushytaco.argonlane.memory.MemoryLock[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/memory/MemoryLock;
+
+  public static com.smushytaco.argonlane.memory.MemoryLock valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryLock;
+}
+public interface com.smushytaco.argonlane.memory.MemoryLockAllowance extends com.smushytaco.argonlane.memory.MemoryBudgetSetting,com.smushytaco.argonlane.memory.MemoryLockAllowanceInput {
+  public static com.smushytaco.argonlane.memory.MemoryLockAllowance parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+}
+public interface com.smushytaco.argonlane.memory.MemoryLockAllowanceInput extends com.smushytaco.argonlane.memory.MemoryBudgetSettingInput {
+  public abstract com.smushytaco.argonlane.memory.MemoryLockAllowance toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+
+  public abstract com.smushytaco.argonlane.memory.MutableMemoryLockAllowance toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryLockAllowance;
+
+  public default com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting toMutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+
+  public default com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+}
+public final class com.smushytaco.argonlane.memory.MemorySize implements com.smushytaco.argonlane.memory.MemoryAmount, com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MemoryLockAllowance, java.lang.Comparable<com.smushytaco.argonlane.memory.MemorySize> {
+  public static final com.smushytaco.argonlane.memory.MemorySize ZERO;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final com.smushytaco.argonlane.memory.MemorySize MAX;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemorySize;
+  public static final com.smushytaco.argonlane.memory.MemoryBudget$Unlimited UNLIMITED;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+  public static final com.smushytaco.argonlane.memory.Automatic AUTOMATIC;
+    descriptor: Lcom/smushytaco/argonlane/memory/Automatic;
+  public static com.smushytaco.argonlane.memory.MemorySize of(long, com.smushytaco.argonlane.memory.MemoryUnit);
+    descriptor: (JLcom/smushytaco/argonlane/memory/MemoryUnit;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofBytes(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofKB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofKiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofMB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofMiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofGB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofGiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofTB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofTiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofPB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofPiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofEB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize ofEiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public static com.smushytaco.argonlane.memory.MemorySize parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long toBytes();
+    descriptor: ()J
+
+  public com.smushytaco.argonlane.memory.MemorySize toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize plus(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize minus(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize multipliedBy(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize dividedBy(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public int compareTo(com.smushytaco.argonlane.memory.MemorySize);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;)I
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public int hashCode();
+    descriptor: ()I
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudgetSetting toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudgetSetting;
+
+  public com.smushytaco.argonlane.memory.MemoryLockAllowance toImmutable();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryLockAllowance;
+
+  public int compareTo(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+}
+public final class com.smushytaco.argonlane.memory.MemoryUnit extends java.lang.Enum<com.smushytaco.argonlane.memory.MemoryUnit> {
+  public static final com.smushytaco.argonlane.memory.MemoryUnit BYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit KILOBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit KIBIBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit MEGABYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit MEBIBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit GIGABYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit GIBIBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit TERABYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit TEBIBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit PETABYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit PEBIBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit EXABYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static final com.smushytaco.argonlane.memory.MemoryUnit EXBIBYTES;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryUnit;
+  public static com.smushytaco.argonlane.memory.MemoryUnit[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/memory/MemoryUnit;
+
+  public static com.smushytaco.argonlane.memory.MemoryUnit valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryUnit;
+
+  public java.lang.String symbol();
+    descriptor: ()Ljava/lang/String;
+
+  public long bytes();
+    descriptor: ()J
+
+  public long toBytes(long);
+    descriptor: (J)J
+
+  public static com.smushytaco.argonlane.memory.MemoryUnit fromSymbol(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MemoryUnit;
+}
+public interface com.smushytaco.argonlane.memory.MutableMemoryBudget extends com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting,com.smushytaco.argonlane.memory.MemoryBudgetInput {
+  public static com.smushytaco.argonlane.memory.MutableMemoryBudget parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemoryBudget;
+}
+public interface com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting extends com.smushytaco.argonlane.memory.MemoryBudgetSettingInput {
+  public static com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemoryBudgetSetting;
+}
+public interface com.smushytaco.argonlane.memory.MutableMemoryLockAllowance extends com.smushytaco.argonlane.memory.MutableMemoryBudgetSetting,com.smushytaco.argonlane.memory.MemoryLockAllowanceInput {
+  public static com.smushytaco.argonlane.memory.MutableMemoryLockAllowance parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemoryLockAllowance;
+}
+public final class com.smushytaco.argonlane.memory.MutableMemorySize implements com.smushytaco.argonlane.memory.MemoryAmount,com.smushytaco.argonlane.memory.MutableMemoryBudget,com.smushytaco.argonlane.memory.MutableMemoryLockAllowance {
+  public static final com.smushytaco.argonlane.memory.MemoryBudget$Unlimited UNLIMITED;
+    descriptor: Lcom/smushytaco/argonlane/memory/MemoryBudget$Unlimited;
+  public static final com.smushytaco.argonlane.memory.Automatic AUTOMATIC;
+    descriptor: Lcom/smushytaco/argonlane/memory/Automatic;
+  public static com.smushytaco.argonlane.memory.MutableMemorySize zero();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize max();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofBytes(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize of(long, com.smushytaco.argonlane.memory.MemoryUnit);
+    descriptor: (JLcom/smushytaco/argonlane/memory/MemoryUnit;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofKB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofKiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofMB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofMiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofGB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofGiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofTB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofTiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofPB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofPiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofEB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize ofEiB(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public static com.smushytaco.argonlane.memory.MutableMemorySize parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public long toBytes();
+    descriptor: ()J
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize set(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize setBytes(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize set(long, com.smushytaco.argonlane.memory.MemoryUnit);
+    descriptor: (JLcom/smushytaco/argonlane/memory/MemoryUnit;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize clear();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize add(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize subtract(com.smushytaco.argonlane.memory.MemoryAmount);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryAmount;)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize multiply(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public com.smushytaco.argonlane.memory.MutableMemorySize divide(long);
+    descriptor: (J)Lcom/smushytaco/argonlane/memory/MutableMemorySize;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public interface com.smushytaco.argonlane.migration.CostComparison {
+  public abstract java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public default boolean wouldDowngrade();
+    descriptor: ()Z
+}
+public interface com.smushytaco.argonlane.migration.CostOutcome extends com.smushytaco.argonlane.migration.CostComparison {
+  public abstract boolean replacementGenerated();
+    descriptor: ()Z
+
+  public abstract boolean retainedProfile();
+    descriptor: ()Z
+
+  public default java.util.Set<com.smushytaco.argonlane.migration.CostReduction> appliedReductions();
+    descriptor: ()Ljava/util/Set;
+
+  public default boolean downgraded();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.migration.CostReduction extends java.lang.Enum<com.smushytaco.argonlane.migration.CostReduction> {
+  public static final com.smushytaco.argonlane.migration.CostReduction MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/migration/CostReduction;
+  public static final com.smushytaco.argonlane.migration.CostReduction ITERATIONS;
+    descriptor: Lcom/smushytaco/argonlane/migration/CostReduction;
+  public static final com.smushytaco.argonlane.migration.CostReduction VERSION;
+    descriptor: Lcom/smushytaco/argonlane/migration/CostReduction;
+  public static final com.smushytaco.argonlane.migration.CostReduction SALT_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/migration/CostReduction;
+  public static final com.smushytaco.argonlane.migration.CostReduction OUTPUT_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/migration/CostReduction;
+  public static com.smushytaco.argonlane.migration.CostReduction[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/migration/CostReduction;
+
+  public static com.smushytaco.argonlane.migration.CostReduction valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/CostReduction;
+}
+public final class com.smushytaco.argonlane.migration.MigrationDecision implements com.smushytaco.argonlane.migration.CostComparison,com.smushytaco.argonlane.migration.MigrationDiagnostics {
+  public com.smushytaco.argonlane.migration.MigrationDecision$Status status();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment> assessment();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.RehashPlan> plan();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason> deferralReason();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> sourceViolation();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.platform.FailureReason> admissionFailure();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.migration.MigrationDecision$Status extends java.lang.Enum<com.smushytaco.argonlane.migration.MigrationDecision$Status> {
+  public static final com.smushytaco.argonlane.migration.MigrationDecision$Status CURRENT;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+  public static final com.smushytaco.argonlane.migration.MigrationDecision$Status RECOMMENDED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+  public static final com.smushytaco.argonlane.migration.MigrationDecision$Status DEFERRED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+  public static final com.smushytaco.argonlane.migration.MigrationDecision$Status SOURCE_DISALLOWED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+  public static final com.smushytaco.argonlane.migration.MigrationDecision$Status SOURCE_BUDGET_EXCEEDED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+  public static com.smushytaco.argonlane.migration.MigrationDecision$Status[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+
+  public static com.smushytaco.argonlane.migration.MigrationDecision$Status valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationDecision$Status;
+}
+public final class com.smushytaco.argonlane.migration.MigrationDeferralReason extends java.lang.Enum<com.smushytaco.argonlane.migration.MigrationDeferralReason> {
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason PASSWORD_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason INVALID_TEXT;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason PEPPER_REMOVAL;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason ASSOCIATED_DATA_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason COST_REDUCTION;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason POLICY_DECLINED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason DESTINATION_POLICY_REJECTED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason WRITE_KEY_UNAVAILABLE;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason ADMISSION_REJECTED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static final com.smushytaco.argonlane.migration.MigrationDeferralReason DESTINATION_ENCODING_UNSUPPORTED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+  public static com.smushytaco.argonlane.migration.MigrationDeferralReason[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+
+  public static com.smushytaco.argonlane.migration.MigrationDeferralReason valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;
+
+  public boolean acceptsAssessment(com.smushytaco.argonlane.migration.RehashAssessment);
+    descriptor: (Lcom/smushytaco/argonlane/migration/RehashAssessment;)Z
+}
+public interface com.smushytaco.argonlane.migration.MigrationDiagnostics {
+  public abstract java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason> deferralReason();
+    descriptor: ()Ljava/util/Optional;
+
+  public abstract java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public abstract java.util.Optional<com.smushytaco.argonlane.platform.FailureReason> admissionFailure();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.migration.MigrationIntent extends java.lang.Enum<com.smushytaco.argonlane.migration.MigrationIntent> {
+  public static final com.smushytaco.argonlane.migration.MigrationIntent NONE;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationIntent;
+  public static final com.smushytaco.argonlane.migration.MigrationIntent ENGINE_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationIntent;
+  public static final com.smushytaco.argonlane.migration.MigrationIntent ROUTE_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationIntent;
+  public static final com.smushytaco.argonlane.migration.MigrationIntent ENGINE_AND_ROUTE_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationIntent;
+  public static com.smushytaco.argonlane.migration.MigrationIntent[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/migration/MigrationIntent;
+
+  public static com.smushytaco.argonlane.migration.MigrationIntent valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationIntent;
+
+  public boolean engineChangeRequested();
+    descriptor: ()Z
+
+  public boolean routeChangeRequested();
+    descriptor: ()Z
+}
+public interface com.smushytaco.argonlane.migration.MigrationOutcome extends com.smushytaco.argonlane.migration.CostOutcome,com.smushytaco.argonlane.migration.MigrationDiagnostics {
+  public abstract com.smushytaco.argonlane.migration.MigrationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationStatus;
+
+  public abstract java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment> assessment();
+    descriptor: ()Ljava/util/Optional;
+
+  public default boolean replacementGenerated();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.migration.MigrationPolicy extends java.lang.Record {
+  public com.smushytaco.argonlane.migration.MigrationPolicy(boolean, boolean, boolean);
+    descriptor: (ZZZ)V
+
+  public static com.smushytaco.argonlane.migration.MigrationPolicy defaults();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationPolicy;
+
+  public com.smushytaco.argonlane.migration.MigrationPolicy$Builder toBuilder();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationPolicy$Builder;
+
+  public static com.smushytaco.argonlane.migration.MigrationPolicy$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationPolicy$Builder;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public boolean allowPepperRemoval();
+    descriptor: ()Z
+
+  public boolean allowAssociatedDataChange();
+    descriptor: ()Z
+
+  public boolean allowCrossEngineCostReduction();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.migration.MigrationPolicy$Builder {
+  public com.smushytaco.argonlane.migration.MigrationPolicy$Builder allowPepperRemoval(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/migration/MigrationPolicy$Builder;
+
+  public com.smushytaco.argonlane.migration.MigrationPolicy$Builder allowAssociatedDataChange(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/migration/MigrationPolicy$Builder;
+
+  public com.smushytaco.argonlane.migration.MigrationPolicy$Builder allowCrossEngineCostReduction(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/migration/MigrationPolicy$Builder;
+
+  public com.smushytaco.argonlane.migration.MigrationPolicy build();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationPolicy;
+}
+public final class com.smushytaco.argonlane.migration.MigrationReport extends java.lang.Record implements com.smushytaco.argonlane.migration.MigrationOutcome {
+  public com.smushytaco.argonlane.migration.MigrationReport(com.smushytaco.argonlane.migration.MigrationStatus, java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason>, java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation>, java.util.Optional<com.smushytaco.argonlane.platform.FailureReason>, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>, boolean);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationStatus;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Set;Z)V
+
+  public com.smushytaco.argonlane.migration.MigrationReport(com.smushytaco.argonlane.migration.MigrationStatus, java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason>, java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation>, java.util.Optional<com.smushytaco.argonlane.platform.FailureReason>, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>, boolean, java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment>);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationStatus;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Set;ZLjava/util/Optional;)V
+
+  public static com.smushytaco.argonlane.migration.MigrationReport from(com.smushytaco.argonlane.migration.MigrationResult);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationResult;)Lcom/smushytaco/argonlane/migration/MigrationReport;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.migration.MigrationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationStatus;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason> deferralReason();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.platform.FailureReason> admissionFailure();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public boolean retainedProfile();
+    descriptor: ()Z
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment> assessment();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.migration.MigrationResult extends java.lang.Record implements com.smushytaco.argonlane.migration.MigrationOutcome {
+  public com.smushytaco.argonlane.migration.MigrationResult(com.smushytaco.argonlane.migration.MigrationStatus, java.util.Optional<java.lang.String>, java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason>, java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation>, java.util.Optional<com.smushytaco.argonlane.platform.FailureReason>, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>, boolean);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationStatus;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Set;Z)V
+
+  public com.smushytaco.argonlane.migration.MigrationResult(com.smushytaco.argonlane.migration.MigrationStatus, java.util.Optional<java.lang.String>, java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason>, java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation>, java.util.Optional<com.smushytaco.argonlane.platform.FailureReason>, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>, boolean, java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment>);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationStatus;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Set;ZLjava/util/Optional;)V
+
+  public static com.smushytaco.argonlane.migration.MigrationResult failed();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult current();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult current(java.util.Set<com.smushytaco.argonlane.migration.CostReduction>);
+    descriptor: (Ljava/util/Set;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult deferred(com.smushytaco.argonlane.migration.MigrationDeferralReason);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult deferred(com.smushytaco.argonlane.migration.MigrationDeferralReason, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationDeferralReason;Ljava/util/Set;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult rejected(com.smushytaco.argonlane.password.PasswordPolicyViolation);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult rejected(com.smushytaco.argonlane.password.PasswordPolicyViolation, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;Ljava/util/Set;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult admissionRejected(com.smushytaco.argonlane.platform.FailureReason);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureReason;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult admissionRejected(com.smushytaco.argonlane.platform.FailureReason, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureReason;Ljava/util/Set;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult migrated(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult migrated(java.lang.String, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>);
+    descriptor: (Ljava/lang/String;Ljava/util/Set;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public static com.smushytaco.argonlane.migration.MigrationResult migrated(java.lang.String, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>, boolean);
+    descriptor: (Ljava/lang/String;Ljava/util/Set;Z)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public boolean authenticated();
+    descriptor: ()Z
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.migration.MigrationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationStatus;
+
+  public java.util.Optional<java.lang.String> replacement();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason> deferralReason();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.platform.FailureReason> admissionFailure();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public boolean retainedProfile();
+    descriptor: ()Z
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment> assessment();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.migration.MigrationStatus extends java.lang.Enum<com.smushytaco.argonlane.migration.MigrationStatus> {
+  public static final com.smushytaco.argonlane.migration.MigrationStatus AUTHENTICATION_FAILED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationStatus;
+  public static final com.smushytaco.argonlane.migration.MigrationStatus CURRENT;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationStatus;
+  public static final com.smushytaco.argonlane.migration.MigrationStatus MIGRATED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationStatus;
+  public static final com.smushytaco.argonlane.migration.MigrationStatus DEFERRED;
+    descriptor: Lcom/smushytaco/argonlane/migration/MigrationStatus;
+  public static com.smushytaco.argonlane.migration.MigrationStatus[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/migration/MigrationStatus;
+
+  public static com.smushytaco.argonlane.migration.MigrationStatus valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationStatus;
+}
+public final class com.smushytaco.argonlane.migration.PasswordMigration {
+  public java.nio.charset.Charset sourceCharset();
+    descriptor: ()Ljava/nio/charset/Charset;
+
+  public java.nio.charset.Charset destinationCharset();
+    descriptor: ()Ljava/nio/charset/Charset;
+
+  public static com.smushytaco.argonlane.migration.PasswordMigration within(com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+
+  public static com.smushytaco.argonlane.migration.PasswordMigration between(com.smushytaco.argonlane.Argon2, com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+
+  public static com.smushytaco.argonlane.migration.PasswordMigration within(com.smushytaco.argonlane.Argon2, java.nio.charset.Charset, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+
+  public static com.smushytaco.argonlane.migration.PasswordMigration between(com.smushytaco.argonlane.Argon2, java.nio.charset.Charset, com.smushytaco.argonlane.Argon2, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;Lcom/smushytaco/argonlane/Argon2;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/PasswordMigration;
+
+  public static com.smushytaco.argonlane.migration.PasswordMigration$Builder builder();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder toBuilder();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.MigrationDecision planRehash(com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/migration/MigrationDecision;
+
+  public com.smushytaco.argonlane.migration.MigrationDecision planRehash(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Lcom/smushytaco/argonlane/migration/MigrationDecision;
+
+  public com.smushytaco.argonlane.migration.MigrationDecision planRehash(com.smushytaco.argonlane.password.PasswordHash, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/MigrationDecision;
+
+  public boolean canUpgradeAutomatically(java.lang.String, java.nio.charset.Charset);
+    descriptor: (Ljava/lang/String;Ljava/nio/charset/Charset;)Z
+
+  public boolean canUpgradeAutomatically(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public boolean canUpgradeAutomatically(java.lang.String, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Ljava/lang/String;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+
+  public boolean canUpgradeAutomatically(com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;)Z
+
+  public boolean canUpgradeAutomatically(com.smushytaco.argonlane.password.PasswordHash, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Ljava/nio/charset/Charset;)Z
+
+  public boolean canUpgradeAutomatically(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/password/PasswordEncoding;)Z
+
+  public com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(char[], java.lang.String);
+    descriptor: ([CLjava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(char[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(char[], java.nio.charset.Charset, java.lang.String);
+    descriptor: ([CLjava/nio/charset/Charset;Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(char[], java.nio.charset.Charset, com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([CLjava/nio/charset/Charset;Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(byte[], java.lang.String);
+    descriptor: ([BLjava/lang/String;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+
+  public com.smushytaco.argonlane.migration.MigrationResult verifyAndMigrate(byte[], com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: ([BLcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/migration/MigrationResult;
+}
+public final class com.smushytaco.argonlane.migration.PasswordMigration$Builder {
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder sourceCharset(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder sourceEncoding(com.smushytaco.argonlane.password.PasswordEncoding$Text);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder destinationCharset(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder destinationEncoding(com.smushytaco.argonlane.password.PasswordEncoding$Text);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder source(com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder destination(com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder policy(com.smushytaco.argonlane.migration.MigrationPolicy);
+    descriptor: (Lcom/smushytaco/argonlane/migration/MigrationPolicy;)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration$Builder routeChanged(boolean);
+    descriptor: (Z)Lcom/smushytaco/argonlane/migration/PasswordMigration$Builder;
+
+  public com.smushytaco.argonlane.migration.PasswordMigration build();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/PasswordMigration;
+}
+public final class com.smushytaco.argonlane.migration.RehashAssessment extends java.lang.Record implements com.smushytaco.argonlane.migration.CostComparison {
+  public com.smushytaco.argonlane.migration.RehashAssessment(java.util.Set<com.smushytaco.argonlane.migration.RehashReason>, boolean, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>);
+    descriptor: (Ljava/util/Set;ZLjava/util/Set;)V
+
+  public com.smushytaco.argonlane.migration.RehashAssessment(java.util.Set<com.smushytaco.argonlane.migration.RehashReason>, boolean, java.util.Set<com.smushytaco.argonlane.migration.CostReduction>, com.smushytaco.argonlane.migration.MigrationIntent);
+    descriptor: (Ljava/util/Set;ZLjava/util/Set;Lcom/smushytaco/argonlane/migration/MigrationIntent;)V
+
+  public boolean engineChanged();
+    descriptor: ()Z
+
+  public boolean routeChanged();
+    descriptor: ()Z
+
+  public boolean charsetChanged();
+    descriptor: ()Z
+
+  public boolean migrationRequested();
+    descriptor: ()Z
+
+  public boolean requiresKeyRotation();
+    descriptor: ()Z
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.util.Set<com.smushytaco.argonlane.migration.RehashReason> reasons();
+    descriptor: ()Ljava/util/Set;
+
+  public boolean recommended();
+    descriptor: ()Z
+
+  public java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public com.smushytaco.argonlane.migration.MigrationIntent migrationIntent();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationIntent;
+}
+public final class com.smushytaco.argonlane.migration.RehashContext implements com.smushytaco.argonlane.migration.RehashEncoding,com.smushytaco.argonlane.migration.CostComparison {
+  public com.smushytaco.argonlane.migration.RehashContext(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Argon2Parameters, com.smushytaco.argonlane.config.Argon2Parameters, int, boolean, com.smushytaco.argonlane.migration.MigrationIntent, com.smushytaco.argonlane.password.PasswordEncoding, com.smushytaco.argonlane.password.PasswordEncoding);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Argon2Parameters;Lcom/smushytaco/argonlane/config/Argon2Parameters;IZLcom/smushytaco/argonlane/migration/MigrationIntent;Lcom/smushytaco/argonlane/password/PasswordEncoding;Lcom/smushytaco/argonlane/password/PasswordEncoding;)V
+
+  public com.smushytaco.argonlane.password.PasswordHash stored();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters effectiveParameters();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters target();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public int targetSaltLength();
+    descriptor: ()I
+
+  public boolean requiresKeyRotation();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.migration.MigrationIntent migrationIntent();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/MigrationIntent;
+
+  public com.smushytaco.argonlane.password.PasswordEncoding sourceEncoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding;
+
+  public com.smushytaco.argonlane.password.PasswordEncoding destinationEncoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding;
+
+  public com.smushytaco.argonlane.migration.RehashContext(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Argon2Parameters, com.smushytaco.argonlane.config.Argon2Parameters, int, boolean, com.smushytaco.argonlane.migration.MigrationIntent);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Argon2Parameters;Lcom/smushytaco/argonlane/config/Argon2Parameters;IZLcom/smushytaco/argonlane/migration/MigrationIntent;)V
+
+  public com.smushytaco.argonlane.migration.RehashContext(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Argon2Parameters, com.smushytaco.argonlane.config.Argon2Parameters, int, boolean, com.smushytaco.argonlane.migration.MigrationIntent, java.nio.charset.Charset, java.nio.charset.Charset);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Argon2Parameters;Lcom/smushytaco/argonlane/config/Argon2Parameters;IZLcom/smushytaco/argonlane/migration/MigrationIntent;Ljava/nio/charset/Charset;Ljava/nio/charset/Charset;)V
+
+  public java.util.Set<com.smushytaco.argonlane.migration.RehashReason> reasons();
+    descriptor: ()Ljava/util/Set;
+
+  public java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public boolean migrationRequested();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.password.PasswordProfile sourceProfile();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public com.smushytaco.argonlane.password.PasswordProfile targetProfile();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public int hashCode();
+    descriptor: ()I
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public interface com.smushytaco.argonlane.migration.RehashEncoding {
+  public abstract com.smushytaco.argonlane.password.PasswordEncoding sourceEncoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding;
+
+  public abstract com.smushytaco.argonlane.password.PasswordEncoding destinationEncoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding;
+
+  public default java.util.Optional<java.nio.charset.Charset> sourceCharset();
+    descriptor: ()Ljava/util/Optional;
+
+  public default java.util.Optional<java.nio.charset.Charset> destinationCharset();
+    descriptor: ()Ljava/util/Optional;
+
+  public default boolean charsetChanged();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.migration.RehashPlan implements com.smushytaco.argonlane.migration.RehashEncoding {
+  public com.smushytaco.argonlane.password.PasswordEncoding sourceEncoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding;
+
+  public com.smushytaco.argonlane.password.PasswordEncoding destinationEncoding();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding;
+
+  public com.smushytaco.argonlane.migration.RehashAssessment assessment();
+    descriptor: ()Lcom/smushytaco/argonlane/migration/RehashAssessment;
+
+  public boolean retainsProfile();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.password.PasswordProfile replacementProfile();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public void validateReplacement();
+    descriptor: ()V
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordHash> hashIfRecommended(byte[]);
+    descriptor: ([B)Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordHash> hashIfRecommended(char[]);
+    descriptor: ([C)Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordHash> hashIfRecommended(char[], java.nio.charset.Charset);
+    descriptor: ([CLjava/nio/charset/Charset;)Ljava/util/Optional;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashAfterApproval(byte[]);
+    descriptor: ([B)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashAfterApproval(char[]);
+    descriptor: ([C)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public com.smushytaco.argonlane.password.PasswordHash hashAfterApproval(char[], java.nio.charset.Charset);
+    descriptor: ([CLjava/nio/charset/Charset;)Lcom/smushytaco/argonlane/password/PasswordHash;
+}
+public interface com.smushytaco.argonlane.migration.RehashPolicy {
+  public abstract boolean needsRehash(com.smushytaco.argonlane.migration.RehashContext);
+    descriptor: (Lcom/smushytaco/argonlane/migration/RehashContext;)Z
+}
+public final class com.smushytaco.argonlane.migration.RehashReason extends java.lang.Enum<com.smushytaco.argonlane.migration.RehashReason> {
+  public static final com.smushytaco.argonlane.migration.RehashReason ALGORITHM;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason VERSION;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason ITERATIONS;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason SALT_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason OUTPUT_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason KEY_ROTATION;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason CUSTOM_POLICY;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason ENGINE_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason ROUTE_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static final com.smushytaco.argonlane.migration.RehashReason CHARSET_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/migration/RehashReason;
+  public static com.smushytaco.argonlane.migration.RehashReason[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/migration/RehashReason;
+
+  public static com.smushytaco.argonlane.migration.RehashReason valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/migration/RehashReason;
+}
+public final class com.smushytaco.argonlane.password.AssessedVerification extends java.lang.Record implements com.smushytaco.argonlane.password.VerificationOutcome {
+  public com.smushytaco.argonlane.password.AssessedVerification(com.smushytaco.argonlane.password.VerificationStatus, java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment>);
+    descriptor: (Lcom/smushytaco/argonlane/password/VerificationStatus;Ljava/util/Optional;)V
+
+  public com.smushytaco.argonlane.password.AssessedVerification(com.smushytaco.argonlane.password.VerificationStatus, java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment>, java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation>);
+    descriptor: (Lcom/smushytaco/argonlane/password/VerificationStatus;Ljava/util/Optional;Ljava/util/Optional;)V
+
+  public boolean needsRehash();
+    descriptor: ()Z
+
+  public java.util.Set<com.smushytaco.argonlane.migration.RehashReason> reasons();
+    descriptor: ()Ljava/util/Set;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.password.VerificationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/password/VerificationStatus;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.RehashAssessment> assessment();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.password.PasswordBuffers {
+  public static java.nio.charset.Charset requireEncodable(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Ljava/nio/charset/Charset;
+
+  public static <T> T withEncoded(char[], java.nio.charset.Charset, java.util.function.Function<byte[], T>);
+    descriptor: ([CLjava/nio/charset/Charset;Ljava/util/function/Function;)Ljava/lang/Object;
+
+  public static void wipe(byte[]);
+    descriptor: ([B)V
+
+  public static void wipe(char[]);
+    descriptor: ([C)V
+
+  public static void wipe(java.nio.ByteBuffer);
+    descriptor: (Ljava/nio/ByteBuffer;)V
+
+  public static void wipe(java.nio.CharBuffer);
+    descriptor: (Ljava/nio/CharBuffer;)V
+
+  public static void wipe(java.lang.foreign.MemorySegment);
+    descriptor: (Ljava/lang/foreign/MemorySegment;)V
+}
+public interface com.smushytaco.argonlane.password.PasswordEncoding {
+  public static final com.smushytaco.argonlane.password.PasswordEncoding$Text UTF_8;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+  public static com.smushytaco.argonlane.password.PasswordEncoding$Binary binary();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordEncoding$Binary;
+
+  public static com.smushytaco.argonlane.password.PasswordEncoding$Text text(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Lcom/smushytaco/argonlane/password/PasswordEncoding$Text;
+
+  public default boolean isBinary();
+    descriptor: ()Z
+
+  public default java.util.Optional<java.nio.charset.Charset> charset();
+    descriptor: ()Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.password.PasswordEncoding$Binary extends java.lang.Enum<com.smushytaco.argonlane.password.PasswordEncoding$Binary> implements com.smushytaco.argonlane.password.PasswordEncoding {
+  public static final com.smushytaco.argonlane.password.PasswordEncoding$Binary INSTANCE;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordEncoding$Binary;
+  public static com.smushytaco.argonlane.password.PasswordEncoding$Binary[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/password/PasswordEncoding$Binary;
+
+  public static com.smushytaco.argonlane.password.PasswordEncoding$Binary valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/password/PasswordEncoding$Binary;
+}
+public final class com.smushytaco.argonlane.password.PasswordEncoding$Text extends java.lang.Record implements com.smushytaco.argonlane.password.PasswordEncoding {
+  public com.smushytaco.argonlane.password.PasswordEncoding$Text(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.nio.charset.Charset value();
+    descriptor: ()Ljava/nio/charset/Charset;
+}
+public final class com.smushytaco.argonlane.password.PasswordHash {
+  public static com.smushytaco.argonlane.password.PasswordHash of(com.smushytaco.argonlane.config.Argon2Parameters, byte[], byte[]);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;[B[B)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public static com.smushytaco.argonlane.password.PasswordHash parse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/password/PasswordHash;
+
+  public static java.util.Optional<com.smushytaco.argonlane.password.PasswordHash> tryParse(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+
+  public com.smushytaco.argonlane.config.Argon2ParameterFields fields();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2ParameterFields;
+
+  public int encodedLength();
+    descriptor: ()I
+
+  public java.lang.String encode();
+    descriptor: ()Ljava/lang/String;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters parameters();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public com.smushytaco.argonlane.config.Argon2Parameters parameters(com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public com.smushytaco.argonlane.config.Algorithm algorithm();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Algorithm;
+
+  public long iterations();
+    descriptor: ()J
+
+  public int parallelism();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.config.AssociatedData associatedData();
+    descriptor: ()Lcom/smushytaco/argonlane/config/AssociatedData;
+
+  public int saltLength();
+    descriptor: ()I
+
+  public int tagLength();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.config.KeyId keyId();
+    descriptor: ()Lcom/smushytaco/argonlane/config/KeyId;
+
+  public byte[] salt();
+    descriptor: ()[B
+
+  public byte[] tag();
+    descriptor: ()[B
+
+  public java.util.Optional<com.smushytaco.argonlane.config.Version> explicitVersion();
+    descriptor: ()Ljava/util/Optional;
+
+  public boolean hasExplicitVersion();
+    descriptor: ()Z
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public int hashCode();
+    descriptor: ()I
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public com.smushytaco.argonlane.memory.MemorySize memory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+}
+public final class com.smushytaco.argonlane.password.PasswordPolicyViolation extends java.lang.Enum<com.smushytaco.argonlane.password.PasswordPolicyViolation> {
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation PASSWORD_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation ENCODED_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation MEMORY_COST;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation ITERATIONS;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation PARALLELISM;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation SALT_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation OUTPUT_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation ALGORITHM;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation VERSION;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation MISSING_VERSION;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation MISSING_KEY_ID;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static final com.smushytaco.argonlane.password.PasswordPolicyViolation ASSOCIATED_DATA;
+    descriptor: Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+  public static com.smushytaco.argonlane.password.PasswordPolicyViolation[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+
+  public static com.smushytaco.argonlane.password.PasswordPolicyViolation valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/password/PasswordPolicyViolation;
+}
+public final class com.smushytaco.argonlane.password.PasswordProfile extends java.lang.Record {
+  public com.smushytaco.argonlane.password.PasswordProfile(com.smushytaco.argonlane.config.Argon2Parameters, int);
+    descriptor: (Lcom/smushytaco/argonlane/config/Argon2Parameters;I)V
+
+  public int tagLength();
+    descriptor: ()I
+
+  public static com.smushytaco.argonlane.password.PasswordProfile from(com.smushytaco.argonlane.Argon2);
+    descriptor: (Lcom/smushytaco/argonlane/Argon2;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public static com.smushytaco.argonlane.password.PasswordProfile from(com.smushytaco.argonlane.password.PasswordHash);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public static com.smushytaco.argonlane.password.PasswordProfile from(com.smushytaco.argonlane.password.PasswordHash, com.smushytaco.argonlane.config.Version);
+    descriptor: (Lcom/smushytaco/argonlane/password/PasswordHash;Lcom/smushytaco/argonlane/config/Version;)Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public static com.smushytaco.argonlane.password.PasswordProfile rfc9106LowMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public static com.smushytaco.argonlane.password.PasswordProfile rfc9106HighMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/password/PasswordProfile;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.config.Argon2Parameters parameters();
+    descriptor: ()Lcom/smushytaco/argonlane/config/Argon2Parameters;
+
+  public int saltLength();
+    descriptor: ()I
+}
+public final class com.smushytaco.argonlane.password.PasswordWriteResult implements com.smushytaco.argonlane.migration.MigrationDiagnostics {
+  public boolean written();
+    descriptor: ()Z
+
+  public java.util.Optional<java.lang.String> replacement();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.migration.MigrationDeferralReason> deferralReason();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Optional<com.smushytaco.argonlane.platform.FailureReason> admissionFailure();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public interface com.smushytaco.argonlane.password.PepperKeyring {
+  public abstract com.smushytaco.argonlane.config.KeyId currentKeyId();
+    descriptor: ()Lcom/smushytaco/argonlane/config/KeyId;
+
+  public abstract java.util.Optional<com.smushytaco.argonlane.Secret> open(com.smushytaco.argonlane.config.KeyId);
+    descriptor: (Lcom/smushytaco/argonlane/config/KeyId;)Ljava/util/Optional;
+}
+public final class com.smushytaco.argonlane.password.UpgradeResult extends java.lang.Record implements com.smushytaco.argonlane.migration.CostOutcome,com.smushytaco.argonlane.password.VerificationOutcome {
+  public com.smushytaco.argonlane.password.UpgradeResult(com.smushytaco.argonlane.password.AssessedVerification, java.util.Optional<com.smushytaco.argonlane.password.PasswordHash>, boolean);
+    descriptor: (Lcom/smushytaco/argonlane/password/AssessedVerification;Ljava/util/Optional;Z)V
+
+  public com.smushytaco.argonlane.password.VerificationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/password/VerificationStatus;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.util.Set<com.smushytaco.argonlane.migration.CostReduction> reductions();
+    descriptor: ()Ljava/util/Set;
+
+  public boolean replacementGenerated();
+    descriptor: ()Z
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.password.AssessedVerification verification();
+    descriptor: ()Lcom/smushytaco/argonlane/password/AssessedVerification;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordHash> replacement();
+    descriptor: ()Ljava/util/Optional;
+
+  public boolean retainedProfile();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.password.Verification extends java.lang.Record implements com.smushytaco.argonlane.password.VerificationOutcome {
+  public com.smushytaco.argonlane.password.Verification(com.smushytaco.argonlane.password.VerificationStatus);
+    descriptor: (Lcom/smushytaco/argonlane/password/VerificationStatus;)V
+
+  public com.smushytaco.argonlane.password.Verification(com.smushytaco.argonlane.password.VerificationStatus, java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation>);
+    descriptor: (Lcom/smushytaco/argonlane/password/VerificationStatus;Ljava/util/Optional;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.password.VerificationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/password/VerificationStatus;
+
+  public java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+}
+public interface com.smushytaco.argonlane.password.VerificationOutcome {
+  public abstract com.smushytaco.argonlane.password.VerificationStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/password/VerificationStatus;
+
+  public abstract java.util.Optional<com.smushytaco.argonlane.password.PasswordPolicyViolation> violation();
+    descriptor: ()Ljava/util/Optional;
+
+  public default boolean matches();
+    descriptor: ()Z
+
+  public default boolean unmappable();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.password.VerificationStatus extends java.lang.Enum<com.smushytaco.argonlane.password.VerificationStatus> {
+  public static final com.smushytaco.argonlane.password.VerificationStatus MATCH;
+    descriptor: Lcom/smushytaco/argonlane/password/VerificationStatus;
+  public static final com.smushytaco.argonlane.password.VerificationStatus MISMATCH;
+    descriptor: Lcom/smushytaco/argonlane/password/VerificationStatus;
+  public static final com.smushytaco.argonlane.password.VerificationStatus UNMAPPABLE;
+    descriptor: Lcom/smushytaco/argonlane/password/VerificationStatus;
+  public static final com.smushytaco.argonlane.password.VerificationStatus MALFORMED;
+    descriptor: Lcom/smushytaco/argonlane/password/VerificationStatus;
+  public static final com.smushytaco.argonlane.password.VerificationStatus DISALLOWED;
+    descriptor: Lcom/smushytaco/argonlane/password/VerificationStatus;
+  public static final com.smushytaco.argonlane.password.VerificationStatus UNKNOWN_KEY_ID;
+    descriptor: Lcom/smushytaco/argonlane/password/VerificationStatus;
+  public static com.smushytaco.argonlane.password.VerificationStatus[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/password/VerificationStatus;
+
+  public static com.smushytaco.argonlane.password.VerificationStatus valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/password/VerificationStatus;
+}
+public final class com.smushytaco.argonlane.platform.FailureReason extends java.lang.Enum<com.smushytaco.argonlane.platform.FailureReason> {
+  public static final com.smushytaco.argonlane.platform.FailureReason INVALID_BUFFER;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason AD_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason ALGORITHM_INVALID;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason INVALID_BASE64;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason KEY_ID_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason MEMORY_TOO_LITTLE;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason MEMORY_TOO_MUCH;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason OUTPUT_TOO_SHORT;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason OUTPUT_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason PASSWORD_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason SALT_TOO_SHORT;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason SALT_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason SECRET_TOO_LONG;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason THREADS_TOO_FEW;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason THREADS_TOO_MANY;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason TIME_TOO_SMALL;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason VERSION_INVALID;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason OUT_OF_MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason NATIVE_ACCESS;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason TARGET_MISSING;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason DIGEST_MISMATCH;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason ABI_MISMATCH;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason LOADING_FAILED;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason MEMORY_LOCK;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason BUDGET_EXCEEDED;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason RESERVATION_BLOCKED_BY_QUEUE;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason KEY_SELECTION_CAPACITY_EXCEEDED;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason QUEUE_FULL;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason TIMEOUT;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason INTERRUPTED;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason NATIVE_PANIC;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason KEY_PROVIDER;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason WORKER_FAILURE;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static final com.smushytaco.argonlane.platform.FailureReason NATIVE_CALL;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureReason;
+  public static com.smushytaco.argonlane.platform.FailureReason[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/platform/FailureReason;
+
+  public static com.smushytaco.argonlane.platform.FailureReason valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/platform/FailureReason;
+
+  public boolean appliesTo(com.smushytaco.argonlane.platform.FailureStage);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureStage;)Z
+}
+public final class com.smushytaco.argonlane.platform.FailureStage extends java.lang.Enum<com.smushytaco.argonlane.platform.FailureStage> {
+  public static final com.smushytaco.argonlane.platform.FailureStage LOAD;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureStage;
+  public static final com.smushytaco.argonlane.platform.FailureStage VALIDATE;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureStage;
+  public static final com.smushytaco.argonlane.platform.FailureStage ADMIT;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureStage;
+  public static final com.smushytaco.argonlane.platform.FailureStage ALLOCATE;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureStage;
+  public static final com.smushytaco.argonlane.platform.FailureStage EXECUTE;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureStage;
+  public static final com.smushytaco.argonlane.platform.FailureStage CLEANUP;
+    descriptor: Lcom/smushytaco/argonlane/platform/FailureStage;
+  public static com.smushytaco.argonlane.platform.FailureStage[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/platform/FailureStage;
+
+  public static com.smushytaco.argonlane.platform.FailureStage valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/platform/FailureStage;
+}
+public final class com.smushytaco.argonlane.platform.MemoryLockDiagnostics extends java.lang.Record {
+  public com.smushytaco.argonlane.platform.MemoryLockDiagnostics(com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.platform.MemoryLockResult, com.smushytaco.argonlane.platform.MemoryLockResult, java.util.Optional<com.smushytaco.argonlane.platform.MemoryLockLimits>);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/platform/MemoryLockResult;Lcom/smushytaco/argonlane/platform/MemoryLockResult;Ljava/util/Optional;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.memory.MemorySize requestedAllowance();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult adjustment();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult query();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+
+  public java.util.Optional<com.smushytaco.argonlane.platform.MemoryLockLimits> limits();
+    descriptor: ()Ljava/util/Optional;
+}
+public interface com.smushytaco.argonlane.platform.MemoryLockLimits {
+}
+public final class com.smushytaco.argonlane.platform.MemoryLockLimits$Unix extends java.lang.Record implements com.smushytaco.argonlane.platform.MemoryLockLimits {
+  public com.smushytaco.argonlane.platform.MemoryLockLimits$Unix(com.smushytaco.argonlane.memory.MemoryBudget, com.smushytaco.argonlane.memory.MemoryBudget);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemoryBudget;Lcom/smushytaco/argonlane/memory/MemoryBudget;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.memory.MemoryBudget softLimit();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+
+  public com.smushytaco.argonlane.memory.MemoryBudget hardLimit();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemoryBudget;
+}
+public final class com.smushytaco.argonlane.platform.MemoryLockLimits$Windows extends java.lang.Record implements com.smushytaco.argonlane.platform.MemoryLockLimits {
+  public com.smushytaco.argonlane.platform.MemoryLockLimits$Windows(com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.memory.MemorySize, boolean, boolean);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/memory/MemorySize;ZZ)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.memory.MemorySize minimum();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize maximum();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public boolean hardMinimum();
+    descriptor: ()Z
+
+  public boolean hardMaximum();
+    descriptor: ()Z
+}
+public final class com.smushytaco.argonlane.platform.MemoryLockResult extends java.lang.Record implements java.io.Serializable {
+  public static final com.smushytaco.argonlane.platform.MemoryLockResult NOT_REQUESTED;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+  public static final com.smushytaco.argonlane.platform.MemoryLockResult SUCCESS;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+  public com.smushytaco.argonlane.platform.MemoryLockResult(com.smushytaco.argonlane.platform.MemoryLockStatus, int);
+    descriptor: (Lcom/smushytaco/argonlane/platform/MemoryLockStatus;I)V
+
+  public boolean succeeded();
+    descriptor: ()Z
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.platform.MemoryLockStatus status();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+
+  public int osError();
+    descriptor: ()I
+}
+public final class com.smushytaco.argonlane.platform.MemoryLockStatus extends java.lang.Enum<com.smushytaco.argonlane.platform.MemoryLockStatus> {
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus NOT_REQUESTED;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus SUCCESS;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus UNSUPPORTED;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus QUOTA_EXCEEDED;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus PERMISSION_DENIED;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus INSUFFICIENT_MEMORY;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus EXTERNAL_CHANGE;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static final com.smushytaco.argonlane.platform.MemoryLockStatus FAILED;
+    descriptor: Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+  public static com.smushytaco.argonlane.platform.MemoryLockStatus[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+
+  public static com.smushytaco.argonlane.platform.MemoryLockStatus valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/platform/MemoryLockStatus;
+}
+public final class com.smushytaco.argonlane.platform.NativeDiagnostics extends java.lang.Record {
+  public com.smushytaco.argonlane.platform.NativeDiagnostics(java.lang.String, boolean, boolean, boolean, boolean, java.util.Optional<com.smushytaco.argonlane.platform.FailureReason>, java.lang.String, int);
+    descriptor: (Ljava/lang/String;ZZZZLjava/util/Optional;Ljava/lang/String;I)V
+
+  public boolean available();
+    descriptor: ()Z
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.lang.String platform();
+    descriptor: ()Ljava/lang/String;
+
+  public boolean platformSupported();
+    descriptor: ()Z
+
+  public boolean nativeAccessEnabled();
+    descriptor: ()Z
+
+  public boolean memoryLockSupported();
+    descriptor: ()Z
+
+  public boolean memoryLockAvailable();
+    descriptor: ()Z
+
+  public java.util.Optional<com.smushytaco.argonlane.platform.FailureReason> failureReason();
+    descriptor: ()Ljava/util/Optional;
+
+  public java.lang.String rustCryptoVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public int abiVersion();
+    descriptor: ()I
+}
+public final class com.smushytaco.argonlane.platform.RuntimeInfo extends java.lang.Record {
+  public com.smushytaco.argonlane.platform.RuntimeInfo(java.lang.String, java.lang.String, java.lang.String, int, int);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.lang.String operatingSystem();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String architecture();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String rustCryptoVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public int abiVersion();
+    descriptor: ()I
+
+  public int workerThreads();
+    descriptor: ()I
+}
+public final class com.smushytaco.argonlane.report.AdmissionFailureReport extends java.lang.Record implements com.smushytaco.argonlane.report.AdmissionReport {
+  public com.smushytaco.argonlane.report.AdmissionFailureReport(com.smushytaco.argonlane.platform.FailureStage, com.smushytaco.argonlane.platform.FailureReason, boolean, com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.memory.MemorySize, java.time.Duration, java.time.Duration);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureStage;Lcom/smushytaco/argonlane/platform/FailureReason;ZLcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/memory/MemorySize;Ljava/time/Duration;Ljava/time/Duration;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.platform.FailureStage stage();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/FailureStage;
+
+  public com.smushytaco.argonlane.platform.FailureReason reason();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/FailureReason;
+
+  public boolean reservation();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize chargedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public java.time.Duration admissionTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.time.Duration queueTime();
+    descriptor: ()Ljava/time/Duration;
+}
+public interface com.smushytaco.argonlane.report.AdmissionReport {
+  public abstract com.smushytaco.argonlane.memory.MemorySize workspaceSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public abstract com.smushytaco.argonlane.memory.MemorySize chargedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public abstract java.time.Duration admissionTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public abstract java.time.Duration queueTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public default boolean waitedInQueue();
+    descriptor: ()Z
+
+  public default java.time.Duration admissionOverhead();
+    descriptor: ()Ljava/time/Duration;
+}
+public final class com.smushytaco.argonlane.report.CalibrationLimit extends java.lang.Enum<com.smushytaco.argonlane.report.CalibrationLimit> {
+  public static final com.smushytaco.argonlane.report.CalibrationLimit TARGET_DURATION;
+    descriptor: Lcom/smushytaco/argonlane/report/CalibrationLimit;
+  public static final com.smushytaco.argonlane.report.CalibrationLimit ITERATION_CEILING;
+    descriptor: Lcom/smushytaco/argonlane/report/CalibrationLimit;
+  public static final com.smushytaco.argonlane.report.CalibrationLimit ENCODED_LENGTH;
+    descriptor: Lcom/smushytaco/argonlane/report/CalibrationLimit;
+  public static final com.smushytaco.argonlane.report.CalibrationLimit MINIMUM_EXCEEDS_TARGET;
+    descriptor: Lcom/smushytaco/argonlane/report/CalibrationLimit;
+  public static com.smushytaco.argonlane.report.CalibrationLimit[] values();
+    descriptor: ()[Lcom/smushytaco/argonlane/report/CalibrationLimit;
+
+  public static com.smushytaco.argonlane.report.CalibrationLimit valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/smushytaco/argonlane/report/CalibrationLimit;
+}
+public final class com.smushytaco.argonlane.report.IterationCalibration extends java.lang.Record {
+  public com.smushytaco.argonlane.report.IterationCalibration(long, java.time.Duration, java.time.Duration, com.smushytaco.argonlane.report.CalibrationLimit);
+    descriptor: (JLjava/time/Duration;Ljava/time/Duration;Lcom/smushytaco/argonlane/report/CalibrationLimit;)V
+
+  public boolean meetsTarget();
+    descriptor: ()Z
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public long iterations();
+    descriptor: ()J
+
+  public java.time.Duration median();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.time.Duration target();
+    descriptor: ()Ljava/time/Duration;
+
+  public com.smushytaco.argonlane.report.CalibrationLimit limit();
+    descriptor: ()Lcom/smushytaco/argonlane/report/CalibrationLimit;
+}
+public final class com.smushytaco.argonlane.report.OperationReport extends java.lang.Record implements com.smushytaco.argonlane.report.AdmissionReport {
+  public com.smushytaco.argonlane.report.OperationReport(boolean, com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.memory.MemorySize, java.time.Duration, java.time.Duration, java.time.Duration, java.time.Duration);
+    descriptor: (ZLcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/memory/MemorySize;Ljava/time/Duration;Ljava/time/Duration;Ljava/time/Duration;Ljava/time/Duration;)V
+
+  public java.time.Duration totalTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public boolean success();
+    descriptor: ()Z
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize chargedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public java.time.Duration admissionTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.time.Duration queueTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.time.Duration executionTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.time.Duration releaseTime();
+    descriptor: ()Ljava/time/Duration;
+}
+public final class com.smushytaco.argonlane.report.RejectionReport extends java.lang.Record implements com.smushytaco.argonlane.report.AdmissionReport {
+  public com.smushytaco.argonlane.report.RejectionReport(com.smushytaco.argonlane.platform.FailureReason, com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.memory.MemorySize, java.time.Duration, java.time.Duration);
+    descriptor: (Lcom/smushytaco/argonlane/platform/FailureReason;Lcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/memory/MemorySize;Ljava/time/Duration;Ljava/time/Duration;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.platform.FailureReason reason();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/FailureReason;
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize chargedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public java.time.Duration admissionTime();
+    descriptor: ()Ljava/time/Duration;
+
+  public java.time.Duration queueTime();
+    descriptor: ()Ljava/time/Duration;
+}
+public final class com.smushytaco.argonlane.report.SensitiveMemoryStats extends java.lang.Record {
+  public com.smushytaco.argonlane.report.SensitiveMemoryStats(com.smushytaco.argonlane.memory.MemorySize, long, long, long, long, com.smushytaco.argonlane.platform.MemoryLockResult);
+    descriptor: (Lcom/smushytaco/argonlane/memory/MemorySize;JJJJLcom/smushytaco/argonlane/platform/MemoryLockResult;)V
+
+  public long budgetRejections();
+    descriptor: ()J
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public com.smushytaco.argonlane.memory.MemorySize reservedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long successfulLocks();
+    descriptor: ()J
+
+  public long failedLocks();
+    descriptor: ()J
+
+  public long globalBudgetRejections();
+    descriptor: ()J
+
+  public long categoryBudgetRejections();
+    descriptor: ()J
+
+  public com.smushytaco.argonlane.platform.MemoryLockResult lastFailure();
+    descriptor: ()Lcom/smushytaco/argonlane/platform/MemoryLockResult;
+}
+public final class com.smushytaco.argonlane.report.Statistics extends java.lang.Record {
+  public com.smushytaco.argonlane.report.Statistics(long, long, long, long, int, int, com.smushytaco.argonlane.memory.MemorySize, com.smushytaco.argonlane.memory.MemorySize, java.time.Duration);
+    descriptor: (JJJJIILcom/smushytaco/argonlane/memory/MemorySize;Lcom/smushytaco/argonlane/memory/MemorySize;Ljava/time/Duration;)V
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceOverhead();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public long completedOperations();
+    descriptor: ()J
+
+  public long failedOperations();
+    descriptor: ()J
+
+  public long rejectedOperations();
+    descriptor: ()J
+
+  public long admissionFailures();
+    descriptor: ()J
+
+  public int activeOperations();
+    descriptor: ()I
+
+  public int queuedOperations();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.memory.MemorySize workspaceSize();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public com.smushytaco.argonlane.memory.MemorySize chargedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public java.time.Duration totalExecutionTime();
+    descriptor: ()Ljava/time/Duration;
+}
+public final class com.smushytaco.argonlane.report.WorkspaceCacheStats extends java.lang.Record {
+  public com.smushytaco.argonlane.report.WorkspaceCacheStats(int, com.smushytaco.argonlane.memory.MemorySize, long, long, long, long);
+    descriptor: (ILcom/smushytaco/argonlane/memory/MemorySize;JJJJ)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public int idleWorkspaces();
+    descriptor: ()I
+
+  public com.smushytaco.argonlane.memory.MemorySize chargedMemory();
+    descriptor: ()Lcom/smushytaco/argonlane/memory/MemorySize;
+
+  public long hits();
+    descriptor: ()J
+
+  public long misses();
+    descriptor: ()J
+
+  public long unusedCheckouts();
+    descriptor: ()J
+
+  public long evictions();
+    descriptor: ()J
+}
